@@ -1,0 +1,74 @@
+# DNS
+
+## named.conf
+
+` options { `  
+`	directory "/var/cache/bind";`  
+`	// version statement for security to avoid hacking known weaknesses`  
+`	// if the real version number is revealed`  
+`	version "not currently available";`  
+`	allow-query { any; };` > permet a toute adresse ip d'effectué des requêtes au serveur  
+`	allow-query-cache { none; };`  
+`	recursion no;` > interdit au serveur d'agir comme un résolveur, il va seulement répondre a une requête si il a l'information et ne va pas allé la chercher pour le demandeur  
+`};`  
+  
+`zone "l1-1.ephec-ti.be." {` > défini les paramètres pour la zone l1-1  
+`	type master;` > défini le serveur comme autoritaire pour cette zone  
+`	file "/etc/bind/l1-1.zone";` > défini au ce trouve le fichier cette zone  
+`	allow-transfer { none; };` > ne permet pas le transfert du fichier de zone vers un autre serveur  
+`	dnssec-policy default;` > indique que les paramètre par défaut dnssec seront utilisé  
+`	inline-signing yes;` > indique que les signatures de la zones seront stockés dans un fichier différent du fichier de zone  
+`}; `  
+
+## l1-1.zone
+
+`$ORIGIN l1-1.ephec-ti.be.`  
+`$TTL 86400	; 1 day`  
+`@	IN	SOA	ns.l1-1.ephec-ti.be.	hostmaster.l1-1.ephec-ti.be (`  
+`			2001062511 ; serial`  
+`                        21600      ; refresh (6 hours)`  
+`                        900        ; retry (15 minutes)`  
+`                        604800     ; expire (1 week)`  
+`                        86400 )    ; minimum (1 day)`  
+  
+`	IN	NS	ns.l1-1.ephec-ti.be.`  
+  
+`ns	IN	A	54.37.8.13`  
+`www	IN	CNAME	ns`  
+`blog	IN	CNAME	ns`  
+`louis   IN      A       54.37.11.203`  
+`hugo    IN      A       54.37.13.186 `  
+
+# web
+
+## nginx.conf
+` events {}`  
+`http {`  
+`	log_format log_per_virtualhost '[$host] $remote_addr [$time_local]  $status "$request" $body_bytes_sent';`  
+* $host = le virtual host (page web)
+* $remote_addr = l'addresse ip du client qui effectue la requête
+* $time_local = l'heure locale quand la requête à été effectué
+* $status = le status http envoyé au client
+* $request = la requête envoyé par le client
+* $body_bytes_sent = la body de la réponse envoyé au client  
+`	access_log /dev/stdout log_per_virtualhost;` > défini que le format des log sera celui décrit précédemment  
+`	server {`  
+`		listen 80;` > le numéro de port que le serveur écoute  
+`		server_name www.l1-1.ephec-ti.be;` > le nom de la page  
+`		index index.html;` > le fichier par défaut pour cette page  
+`		root /var/www/html/www/;` > le dossier ou se trouve les fichiers de la page  
+`		location ~* \.php$ {` > vérifie que l'extension .php soit presente dans la requête  
+`			fastcgi_pass php:9000;` > redirige la requête vers le serveur php  
+`			include fastcgi_params;` > indique au serveur d'inclure le fichier de paramètre de fastcgi  
+`			fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;`  
+* $document_root = le dossier ou se trouve les fichiers de la page (root)
+* $fastcgi_script_name = le nom du fichier demandé par le client  
+`		}`  
+`	}`  
+`	server {`  
+`		listen 80;`  
+`		server_name blog.l1-1.ephec-ti.be;`  
+`		index index.html;`  
+`		root /var/www/html/blog/;`  
+`	}`  
+`} `  
