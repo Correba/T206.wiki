@@ -39,6 +39,13 @@
 `louis   IN      A       54.37.11.203`  
 `hugo    IN      A       54.37.13.186 `  
 
+## RR DS
+
+Pour générer le RR DS pour la zone parente il faut d'abord trouver le fichier KSK. On peut trouver le fichier dans le directory indiquer par le paramètre   
+`directory "/var/cache/bind";` dans options du fichier de configuration de bind. Une fois dans se dossier il nous suffit de trouver le fichier KSK  
+(fichier qui termine en .key) et de le passer en paramètre a la commande dnssec-dsfromkey. Cette commande retournera un résultat ressemblent a  
+`l1-1.ephec-ti.be. IN DS 54298 13 2 4BF8F751E46DCE4A92DB4A4D7F9A36A65BDCE06A0F875A9E55251A7446C479E6` et qu'il faudra passer a la zone parente.
+
 # web
 
 ## nginx.conf
