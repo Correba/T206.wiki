@@ -85,7 +85,7 @@ Pour générer le RR DS pour la zone parente il faut d'abord trouver le fichier 
 `                return 301 https://$host$request_uri;`  > Redirection vers une requête https  
 `        }  `  
 `	server {`  
-`                listen 443 ssl;`  > Réception d'une requête HTTPS
+`                listen 443 ssl;`  > Réception d'une requête HTTPS  
 `                server_name blog.l1-1.ephec-ti.be;`  
 `                index index.html;`  
 `                root /var/www/html/blog/;`  
