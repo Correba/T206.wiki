@@ -51,7 +51,7 @@ Pour générer le RR DS pour la zone parente il faut d'abord trouver le fichier 
 # web
 
 ## nginx.conf
-` events {}`  
+`events {}`  
 `http {`  
 `	log_format log_per_virtualhost '[$host] $remote_addr [$time_local]  $status "$request" $body_bytes_sent';`  
 * $host = le virtual host (page web)
@@ -79,15 +79,18 @@ Pour générer le RR DS pour la zone parente il faut d'abord trouver le fichier 
 `			fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;`  
 * $document_root = le dossier ou se trouve les fichiers de la page (root)
 * $fastcgi_script_name = le nom du fichier demandé par le client  
-`		}`  
-`	}`  
+`server {`  
+`                listen 80;`  > Réception d'une requête HTTP   
+`                server_name blog.l1-1.ephec-ti.be;`  
+`                return 301 https://$host$request_uri;`  > Redirection vers une requête https  
+`        }  `  
 `	server {`  
-`		listen 80;`  
-`		server_name blog.l1-1.ephec-ti.be;`  
-`		index index.html;`  
-`		root /var/www/html/blog/;`  
-`	}`  
-`} `  
+`                listen 443 ssl;`  > Réception d'une requête HTTPS
+`                server_name blog.l1-1.ephec-ti.be;`  
+`                index index.html;`  
+`                root /var/www/html/blog/;`  
+`       }`  
+
 
 ## Certificat
 
