@@ -32,6 +32,8 @@
 `                        86400 )    ; minimum (1 day)`  
   
 `	IN	NS	ns.l1-1.ephec-ti.be.`  
+
+`_acme-challenge IN TXT FAPQn6fE0EnbX-6bt14Jvb0CXmvrIzBb0hxHF9SLXGo`  
   
 `ns	IN	A	54.37.8.13`  
 `www	IN	CNAME	ns`  
@@ -59,8 +61,15 @@ Pour générer le RR DS pour la zone parente il faut d'abord trouver le fichier 
 * $request = la requête envoyé par le client
 * $body_bytes_sent = la body de la réponse envoyé au client  
 `	access_log /dev/stdout log_per_virtualhost;` > défini que le format des log sera celui décrit précédemment  
+`	ssl_certificate /etc/letsencrypt/archive/l1-1.ephec-ti.be/fullchain.pem;` > le certificat signé  
+`	ssl_certificate_key /etc/letsencrypt/archive/l1-1.ephec-ti.be/privkey.pem;` > la clé cryptographique  
 `	server {`  
-`		listen 80;` > le numéro de port que le serveur écoute  
+`		listen 80;`  
+`		server_name www.l1-1.ephec-ti.be;`  
+`		return 301 https://$host$request_uri;`  
+`	}`  
+`	server {`  
+`		listen 443 ssl;` > le numéro de port que le serveur écoute  
 `		server_name www.l1-1.ephec-ti.be;` > le nom de la page  
 `		index index.html;` > le fichier par défaut pour cette page  
 `		root /var/www/html/www/;` > le dossier ou se trouve les fichiers de la page  
@@ -79,3 +88,14 @@ Pour générer le RR DS pour la zone parente il faut d'abord trouver le fichier 
 `		root /var/www/html/blog/;`  
 `	}`  
 `} `  
+
+## Certificat
+
+### Creation
+* Générer les clés et demande de certification: sudo openssl req -nodes -newkey rsa:4096 -keyout certificate/nginx-selfsigned.key -out certificate/nginx-selfsigned.csr
+* Signer la demande de certificat: sudo openssl x509 -signkey certificate/nginx-selfsigned.key -in certificate/nginx-selfsigned.csr -req -days 365 -out certificate/nginx-selfsigned.crt
+
+### Visualiser
+* Clés: sudo openssl rsa -noout -text -in certificate/nginx-selfsigned.key
+* Demande de certificats: sudo openssl req -noout -text -in certificate/nginx-selfsigned.csr
+* Certificat signé: openssl x509 -noout -text -in certificate/nginx-selfsigned.crt
