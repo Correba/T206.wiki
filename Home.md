@@ -105,3 +105,6 @@ Pour générer le RR DS pour la zone parente il faut d'abord trouver le fichier 
 
 # mail
 
+## Commandes utiles pour le mail
+
+`docker exec -ti mail setup email add user@l1-1.ephec-ti.be
