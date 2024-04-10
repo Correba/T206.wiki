@@ -102,3 +102,6 @@ Pour générer le RR DS pour la zone parente il faut d'abord trouver le fichier 
 * Clés: sudo openssl rsa -noout -text -in certificate/nginx-selfsigned.key
 * Demande de certificats: sudo openssl req -noout -text -in certificate/nginx-selfsigned.csr
 * Certificat signé: openssl x509 -noout -text -in certificate/nginx-selfsigned.crt
+
+# mail
+
