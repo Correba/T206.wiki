@@ -110,6 +110,7 @@ Pour générer le RR DS pour la zone parente il faut d'abord trouver le fichier 
 * `docker exec -it mail setup email add user@l1-1.ephec-ti.be` > création d'une nouvelle adresse mail
 * `docker exec -it mail setup email list` > liste toutes les adresses mails et leurs alias
 * `docker exec -it mail setup alias add postmaster@l1-1.ephec-ti.be user@l1-1.ephec-ti.be` > ajoute un alias à une adresse mail
+* `docker exec -it mail setup config dkim` > génère une paire de clé privée/publique pour la signature DKIM
 
 ## Envoyer un mail avec telnet
 
@@ -123,3 +124,10 @@ DATA
 .
 QUIT
 ```
+
+## RR TXT DKIM
+
+Pour obtenir le RR TXT pour le DKIM, il faut d'abord générer la paire de clé privée/publique à l'aide de la commande `docker exec -it mail setup config dkim`. On peut ensuite trouver les clés dans le répertoire docker-data/dms/config/opendkim.  
+On trouve le RR TXT `mail._domainkey         IN      TXT  ( "v=DKIM1; h=sha256; k=rsa; "
+          "p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwVnGRrbWN6cavK5MQqTMVcB7JIPsmYre1GA7AhJSDR+vSYhgJOTEFCYxfaaGHTxZMwb9E3PeSanxPoaiXV2ZTY3Hw0y9dHBlnlv6u5hujhlVrslEeaLiqrw8wUrXHdNbKm0MG8UcKq1ewsD+FoQEnVgXQZ9Pi1dAtTAtEOmFYOV7ml5fRXbOluMUtkmsoQ/+n7Zep5Da8jg2Wh"
+"VETj0VGKGczA7sbcBASxChtr2PD2o7icLmh2w6NBsF1fk+D89WRcTnTFZqluFRIY/hsFqXtWTA6wcGq/NFBhtCtrUKLjWEp1sy16Db1J+HwgRVt+fNll4B7JiFu6BItCWVejL06wIDAQAB" )`
