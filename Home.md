@@ -113,12 +113,13 @@ Pour générer le RR DS pour la zone parente il faut d'abord trouver le fichier 
 
 ## Envoyer un mail avec telnet
 
-´´´
+```
 telnet mail.l1-1.ephec-ti.be 25
+
 EHLO mail.l1-1.ephec-ti.be
 MAIL FROM: user@l1-1.ephec-ti.be
 RCPT TO: user2@l1-1.ephec-ti.be
 DATA
 .
 QUIT
-´´´
+```
