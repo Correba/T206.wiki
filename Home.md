@@ -129,7 +129,7 @@ QUIT
 
 Pour obtenir le RR TXT pour le DKIM, il faut d'abord générer la paire de clé privée/publique à l'aide de la commande `docker exec -it mail setup config dkim`. 
 
-On peut ensuite trouver les clés dans le répertoire docker-data/dms/config/opendkim.  
+On peut ensuite trouver les clés dans le directory `/docker-data/dms/config/opendkim`.  
 
 On trouve le RR TXT ci-dessous qui est à placer dans la zone DNS pour mettre la clé publique à disposition des serveurs qui souhaitent vérifier la signature.
 
