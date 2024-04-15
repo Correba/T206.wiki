@@ -22,24 +22,38 @@
 
 ## l1-1.zone
 
-`$ORIGIN l1-1.ephec-ti.be.`  
-`$TTL 86400	; 1 day`  
-`@	IN	SOA	ns.l1-1.ephec-ti.be.	hostmaster.l1-1.ephec-ti.be (`  
-`			2001062511 ; serial`  
-`                        21600      ; refresh (6 hours)`  
-`                        900        ; retry (15 minutes)`  
-`                        604800     ; expire (1 week)`  
-`                        86400 )    ; minimum (1 day)`  
-  
-`	IN	NS	ns.l1-1.ephec-ti.be.`  
+```
+$ORIGIN l1-1.ephec-ti.be.
+$TTL 86400	; 1 day
+@	IN	SOA	ns.l1-1.ephec-ti.be.    mail.l1-1.ephec-ti.be. (
+			2001062511 ; serial
+                        21600      ; refresh (6 hours)
+                        3600        ; retry (15 minutes)
+                        604800     ; expire (1 week)
+                        86400 )    ; minimum (1 day)
 
-`_acme-challenge IN TXT FAPQn6fE0EnbX-6bt14Jvb0CXmvrIzBb0hxHF9SLXGo`  
-  
-`ns	IN	A	54.37.8.13`  
-`www	IN	CNAME	ns`  
-`blog	IN	CNAME	ns`  
-`louis   IN      A       54.37.11.203`  
-`hugo    IN      A       54.37.13.186 `  
+	IN	NS	ns.l1-1.ephec-ti.be.
+
+        IN      MX      10      mail.l1-1.ephec-ti.be.
+
+_acme-challenge         IN      TXT v6vlOJYHoDhuO8IdY8DRpI60UR1nZOUhWa7qrA3aViU
+l1-1.ephec-ti.be.       IN      TXT "v=spf1 mx -all"
+mail._domainkey         IN      TXT  ( "v=DKIM1; h=sha256; k=rsa; "
+          "p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwVnGRrbWN6cavK5MQqTMVcB7JIPsmYre1GA7AhJSDR+vSYhgJOTEFCYxfaaGHTxZMwb9E3PeSanxPoaiXV2ZTY3Hw0y9dHBlnlv6u5hujhlVrslEeaLiqrw8wUrXHdNbKm0MG8UcKq1ewsD+FoQEnVgXQZ9Pi1dAtTAtEOmFYOV7ml5fRXbOluMUtkmsoQ/+n7Zep5Da8jg2Wh"
+          "VETj0VGKGczA7sbcBASxChtr2PD2o7icLmh2w6NBsF1fk+D89WRcTnTFZqluFRIY/hsFqXtWTA6wcGq/NFBhtCtrUKLjWEp1sy16Db1J+HwgRVt+fNll4B7JiFu6BItCWVejL06wIDAQAB" )
+_dmarc.l1-1.ephec-ti.be.        IN      TXT "v=DMARC1; p=quarantine; rua=mailto:postmaster@l1-1.ephec-ti.be; ruf=mailto:postmaster@l1-1.ephec-ti.be; sp=none; ri=86400"
+
+github  IN      CNAME   https://github.com/Correba/T206.
+
+ns	IN	A	54.37.8.13
+ns      IN      AAAA    2001:41d0:401:3000::f8
+www	IN	CNAME	ns
+blog	IN	CNAME	ns
+mail    IN      A       54.37.8.13
+mail    IN      AAAA    2001:41d0:401:3000::f8
+louis   IN      A       54.37.11.203
+hugo    IN      A       54.37.13.186
+```
 
 ## RR DS
 
