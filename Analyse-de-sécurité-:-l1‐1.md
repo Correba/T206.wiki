@@ -27,6 +27,23 @@ Le sous-domaine DNS est hébergé via un conteneur Docker dédié qui est ouvert
 
 # Liste des vulnérabilités et menaces pesant sur ces biens
 
+## Serveur DNS
+| Menace | Probabilité | Impact | Estimation du risque | Contre-mesure |
+| ------ | ----------- | ------ | -------------------- | ------------- |
+| ID spoofing (5.2.1) | Faible | Fort | Moyen| DNSSEC |
+| Cache Poisoning (5.2.1) | Faible | Fort | Moyen| DNSSEC |
+| DOS (Deni Of Service) (5.2.2) | Moyenne | Fort | Elevé | Serveur de backup |
+
+## Serveur web
+| Menace | Probabilité | Impact | Estimation du risque | Contre-mesure |
+| ------ | ----------- | ------ | -------------------- | ------------- |
+| | | | | |
+
+## Serveur mail
+| Menace | Probabilité | Impact | Estimation du risque | Contre-mesure |
+| ------ | ----------- | ------ | -------------------- | ------------- |
+| | | | | |
+  
 # Evaluation des risques
 
 # Choix et mise en œuvre des contre-mesures pour contrer les risques
