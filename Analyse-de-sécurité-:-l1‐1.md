@@ -38,7 +38,8 @@ Le serveur mail, de nom **mail.l1-1.ephec-ti.be**, héberge plusieurs adresses m
 Le sous-domaine DNS est hébergé via un conteneur Docker dédié qui est ouvert sur les ports 25 pour la connexion SMTP, 143 pour la connexion IMAP4, 465 pour la connexion ESMTP, 587 pour la connexion ESMTP encapsulé TLS, 993 pour la connexion IMAP4 encapsulée TLS. Les mêmes ports sont respectivement ouverts sur le VPS Hôte. Pour la vérification des certificats TLS du DNS, un volume a été mis en place pour lier le répertoire _/etc/letsencrypt_ du conteneur et le répertoire _/certificate_ de l'hôte. Pour récupérer l'heure locale de la machine hôte, un volume a été mis en place pour lier le répertoire _/etc/localtime_ du conteneur et le répertoire _/etc/localtime_ de l'hôte. Pour transférer toutes les données liées spécifiquement au serveur mail, de nombreux volumes sont mis en place pour lier le conteneur et le répertoire _/mail/docker-data/dms_ de l'hôte.
 
 # Liste des vulnérabilités et menaces pesant sur ces biens
-
+  
+# Evaluation des risques
 ## Serveur DNS
 | Menace | Probabilité | Impact | Estimation du risque | Contre-mesure |
 | ------ | ----------- | ------ | -------------------- | ------------- |
@@ -66,8 +67,6 @@ Le sous-domaine DNS est hébergé via un conteneur Docker dédié qui est ouvert
 | Intégrité des serveur (7.2) | Moyenne | Fort | Elevé | Pare-feu, DMZ, gestion d'accès et validation des configuration |
 | Spam (7.2) | Haute | Fort | Très elevé | Filtrage des mails |
   
-# Evaluation des risques
-
 # Choix et mise en œuvre des contre-mesures pour contrer les risques
 
 # Prévision des risques résiduels et organisation de la réaction en cas d’incident (détection, réaction et récupération)
