@@ -24,7 +24,7 @@ Le sous-domaine DNS à sécuriser est **l1-1.ephec-ti.be**. Il est sous-domaine 
 Le sous-domaine DNS est hébergé via un conteneur Docker dédié qui est ouvert sur les ports 53 TCP/UDP pour la gestion DNS et 853 TCP pour la gestion DNS encapsulée par TLS. Les mêmes ports sont respectivement ouverts sur le VPS Hôte. Pour la vérification des certificats TLS du DNS un volume a été mis en place pour lier le répertoire _/etc/letsencrypt_ du conteneur et le répertoire _/certificate_ de l'hôte.
 
 ## Serveur web 
-Le serveur web héberge deux sites web (**www.l1-1.ephec-ti.be** et **blog.l1-1.ephec-ti.be**) et une base de donnée. Le serveur web est, lui-même, hébergé sur trois conteneurs Docker.  
+Le serveur web héberge deux sites web ([www.l1-1.ephec-ti.be](https://www.l1-1.ephec-ti.be) et [blog.l1-1.ephec-ti.be](https://blog.l1-1.ephec-ti.be)) et une base de donnée. Le serveur web est, lui-même, hébergé sur trois conteneurs Docker.  
   
 Un premier conteneur sert d'API et est ouvert sur les ports 80 pour la connexion HTTP et 443 pour la connexion HTTPS (HTTP encapsulé par TLS). Il est lié à un réseau 'api' afin de communiquer avec les autres conteneurs. Pour la vérification des certificats TLS du DNS un volume a été mis en place pour lier le répertoire _/etc/letsencrypt_ du conteneur et le répertoire _/certificate_ de l'hôte. Pour récupérer les pages HTML des différentes pages des sites web, un volume a été mis en place pour lier le répertoire _/var/www/html_ du conteneur et le répertoire _/web/html_ de l'hôte.  
   
