@@ -37,12 +37,22 @@ Le sous-domaine DNS est hébergé via un conteneur Docker dédié qui est ouvert
 ## Serveur web
 | Menace | Probabilité | Impact | Estimation du risque | Contre-mesure |
 | ------ | ----------- | ------ | -------------------- | ------------- |
-| | | | | |
+| DOS (Deni Of Service) (5.2.2) | Moyenne | Fort | Elevé | Serveur de backup |
+| Mauvais contrôle d'accès (6.2) | Moyenne | Fort | Elevé | Filtrage d'accès et isolation des services |
+| Faille cryptographique (6.2) | Haute | Moyen | Elevé | Mise à jour et sécurisation HTTPS |
+| Attaque par injection | Faible | Fort | Moyen | Sécurisation des champs inputs et requête paramètre |
+| Scripting inter site (XSS) | Faible | Moyen | Moyen | Mise à jour, surveillance et pare-feu adéquat |
 
 ## Serveur mail
 | Menace | Probabilité | Impact | Estimation du risque | Contre-mesure |
 | ------ | ----------- | ------ | -------------------- | ------------- |
-| | | | | |
+| DOS (Deni Of Service) (5.2.2) | Moyenne | Fort | Elevé | Serveur de backup |
+| Mauvais contrôle d'accès (6.2) | Moyenne | Fort | Elevé | Filtrage d'accès |
+| Faille cryptographique (6.2) | Haute | Moyen | Elevé | Mise à jour et sécurisation TLS |
+| Faille de confidentialité | Moyenne | Moyen | Moyen | Encryption TLS et filtrage d'accès |
+| Intégrité des données | Haute | Fort | Elevé | Encryption TLS |
+| Intégrité des serveur | Moyenne | Fort | Elevé | Pare-feu, DMZ, gestion d'accès et validation des configuration |
+| Spam | Haute | Fort | Très elevé | Filtrage des mails |
   
 # Evaluation des risques
 
