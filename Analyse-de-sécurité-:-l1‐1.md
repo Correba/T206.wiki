@@ -1,6 +1,18 @@
 1TL1 - HUYBRECHTS Louis ; TROONBEECKX Hugo ; VERBIEST Mateo
 Cette analyse de sécurité porte sur le sous-domaine l1-1.ephec-ti.be du groupe 1 du cours T206 - Administration Systèmes et Réseaux II.
 
+# Identification des membres du groupe
+
+Nom               | Pseudo Github  
+------------------| -------------  
+HUYBRECHTS Louis  | Nini1551
+TROONBEECKX Hugo  | hugotnbx
+VERBIEST Mateo    | Correba
+
+# Schémas réseau
+
+![Schéma réseau - Analyse de sécurité](https://github.com/Correba/T206/assets/145661967/05276225-f3cf-43cc-92f1-719c8ae40622)
+
 # Identification des biens à protéger
 ## Hôte Docker (VPS)
 Le serveur de nom est hébergé sur un VPS du fournisseur OVH fourni dans le cadre du cours T206 - Administration Systèmes et Réseaux II à VERBIEST Mateo.  
