@@ -38,6 +38,112 @@ Le serveur mail, de nom **mail.l1-1.ephec-ti.be**, héberge plusieurs adresses m
 Le sous-domaine DNS est hébergé via un conteneur Docker dédié qui est ouvert sur les ports 25 pour la connexion SMTP, 143 pour la connexion IMAP4, 465 pour la connexion ESMTP, 587 pour la connexion ESMTP encapsulé TLS, 993 pour la connexion IMAP4 encapsulée TLS. Les mêmes ports sont respectivement ouverts sur le VPS Hôte. Pour la vérification des certificats TLS du DNS, un volume a été mis en place pour lier le répertoire _/etc/letsencrypt_ du conteneur et le répertoire _/certificate_ de l'hôte. Pour récupérer l'heure locale de la machine hôte, un volume a été mis en place pour lier le répertoire _/etc/localtime_ du conteneur et le répertoire _/etc/localtime_ de l'hôte. Pour transférer toutes les données liées spécifiquement au serveur mail, de nombreux volumes sont mis en place pour lier le conteneur et le répertoire _/mail/docker-data/dms_ de l'hôte.
 
 # Liste des vulnérabilités et menaces pesant sur ces biens
+## Serveur DNS
+### ID spoofing
+L'usurpation d'identité DNS est une technique utilisée par les attaquants pour falsifier les réponses DNS afin de rediriger le trafic Internet légitime vers des destinations malveillantes. Cette technique exploite une faiblesse dans la façon dont les serveurs DNS génèrent et gèrent les identifiants de requête.  
+Possibles raison de la vulnérabilité:  
+- Prévisibilité des IDs DNS
+- Absence de vérification d'authenticité
+- Manque de sécurité sur le réseau
+
+### Cache poisoning
+Le cache poisoning DNS est une méthode utilisée par les attaquants pour corrompre les données dans le cache d'un serveur DNS, entraînant la redirection du trafic Internet légitime vers des sites malveillants.  
+Possibles raison de la vulnérabilité: 
+- Absence de validation des réponses DNS
+- Mauvaise définition d’autorisation
+
+### DOS (Denial Of Service)
+Les attaques par déni de service (DDoS) peuvent affecter les serveurs DNS, Web et de messagerie de différentes manières, compromettant ainsi leur disponibilité et leur capacité à répondre aux demandes légitimes.  
+Possibles vulnérabilité:
+- Faiblesse dans le traitement des requêtes DNS
+- Vulnérabilités d'amplification DNS 
+
+## Serveur web
+### DOS (Denial Of Service)
+Les attaques par déni de service peuvent affecter les serveurs DNS, Web et de messagerie de différentes manières, compromettant ainsi leur disponibilité et leur capacité à répondre aux demandes légitimes.  
+Possibles vulnérabilité:
+- Vulnérabilités de traitement des requêtes HTTP
+- Attaques de type Slowloris ou Slow POST
+
+### Mauvais contrôle d'accès
+Lorsqu'il s'agit de mauvais contrôle d'accès sur les serveurs Web et de messagerie, cela expose les systèmes à diverses vulnérabilités qui peuvent être exploitées par les attaquants pour accéder à des informations sensibles, compromettre la confidentialité des données, ou même prendre le contrôle complet des serveurs.  
+Possibles vulnérabilité:
+- Mauvaise configuration des autorisations de fichiers et répertoires
+- Absence de mécanismes d'authentification robustes
+
+### Faille cryptographique
+Les failles cryptographiques sur les serveurs Web peuvent compromettre la confidentialité et l'intégrité des données échangées entre les serveurs et les clients.  
+Possibles vulnérabilité:
+- Utilisation de protocoles obsolètes ou vulnérables
+- Faiblesse dans les paramètres de chiffrement
+- Absence de chiffrement de bout en bout
+
+### Attaque par injection
+Les attaques par injection SQL sont l'une des vulnérabilités les plus courantes et les plus dangereuses auxquelles les serveurs Web peuvent être confrontés. Elles exploitent les failles de sécurité dans les applications web qui ne filtrent pas correctement les entrées utilisateur, permettant ainsi aux attaquants d'exécuter des commandes SQL malveillantes sur la base de données sous-jacente.  
+Possibles vulnérabilité:
+- Permissions excessives sur la base de données
+- Manque de sécurité au niveau du serveur de base de données
+- Manque de validation des entrées utilisateur
+- Utilisation de requêtes SQL non paramétrées
+
+### Scripting inter site
+Les attaques XSS (Cross-Site Scripting) exploitent les failles de sécurité dans les applications web qui permettent aux attaquants d'injecter et d'exécuter du code JavaScript malveillant dans les navigateurs des utilisateurs. Ces attaques peuvent avoir des conséquences graves, notamment le vol de sessions utilisateur, la redirection vers des sites malveillants, la collecte de données sensibles, ou la prise de contrôle de comptes utilisateur.  
+Possibles vulnérabilité:
+- Manque de validation des entrées utilisateur
+- Absence de stratégies de sécurité au niveau du navigateur
+
+## Serveur mail
+### DOS (Denial Of Service)
+Les attaques par déni de service peuvent affecter les serveurs DNS, Web et de messagerie de différentes manières, compromettant ainsi leur disponibilité et leur capacité à répondre aux demandes légitimes.  
+Possibles vulnérabilité:
+- Vulnérabilités de traitement des requêtes SMTP
+- Attaques par rétrodiffusion (Backscatter)
+
+### Mauvais contrôle d'accès
+Lorsqu'il s'agit de mauvais contrôle d'accès sur les serveurs Web et de messagerie, cela expose les systèmes à diverses vulnérabilités qui peuvent être exploitées par les attaquants pour accéder à des informations sensibles, compromettre la confidentialité des données, ou même prendre le contrôle complet des serveurs.  
+Possibles vulnérabilité:
+- Faible gestion des autorisations sur les boîtes aux lettres
+- Absence de chiffrement pour les connexions SMTP et IMAP
+- Faible contrôle d'accès aux listes de diffusion
+
+### Faille cryptographique
+Les failles cryptographiques sur les serveurs de messagerie peuvent compromettre la confidentialité et l'intégrité des e-mails échangés entre les serveurs et les utilisateurs.  
+Possibles vulnérabilité:
+- Utilisation de protocoles obsolètes ou vulnérables
+- Faiblesse dans les paramètres de chiffrement
+- Absence de chiffrement de bout en bout
+
+### Faille de confidentialité
+Les failles de confidentialité pour les serveurs de messagerie peuvent compromettre la sécurité et la confidentialité des communications électroniques échangées entre les utilisateurs.  
+Possibles vulnérabilité:
+- Manque de chiffrement des connexions
+- Configuration incorrecte des paramètres d’accès
+- Absence de chiffrement de bout en bout
+- Vulnérabilités dans les logiciels et les protocoles utilisés
+
+### Faille d'intégrité des données
+Les failles d'intégrité des données pour les serveurs de messagerie peuvent compromettre la sécurité et la fiabilité des e-mails stockés et transitant à travers le serveur.  
+Possibles vulnérabilité:
+- Configuration incorrecte des paramètres d’accès
+- Altération des e-mails en transit
+- Absence de chiffrement de bout en bout
+- Manque de vérification des signatures numériques
+
+### Faille d’intégrité des serveur
+Les failles d'intégrité des serveurs de messagerie peuvent compromettre la sécurité et la fiabilité des e-mails stockés et transitant à travers ces serveurs.  
+Possibles vulnérabilité:
+- Vulnérabilités dans les logiciels de serveur de messagerie
+- Accès non autorisé aux boîtes aux lettres
+- Mauvaise configuration
+- Mauvaise gestion des sauvegardes
+
+### Spam
+Les spams sont des messages électroniques non sollicités et souvent malveillants qui peuvent entraîner une surcharge des serveurs de messagerie, perturber les utilisateurs légitimes, et présenter des risques pour la sécurité des données.  
+Possibles vulnérabilité:
+- Mauvaise configuration des filtres anti-spam
+- Listes de diffusion non sécurisées
+- Absence de surveillance et de gestion des activités suspectes
+- Mauvaise gestion des adresses e-mail
   
 # Evaluation des risques
 ## Serveur DNS
