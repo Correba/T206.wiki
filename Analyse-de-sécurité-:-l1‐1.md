@@ -48,11 +48,11 @@ Le sous-domaine DNS est hébergé via un conteneur Docker dédié qui est ouvert
 | ------ | ----------- | ------ | -------------------- | ------------- |
 | DOS (Deni Of Service) (5.2.2) | Moyenne | Fort | Elevé | Serveur de backup |
 | Mauvais contrôle d'accès (6.2) | Moyenne | Fort | Elevé | Filtrage d'accès |
-| Faille cryptographique (6.2) | Haute | Moyen | Elevé | Mise à jour et sécurisation TLS |
-| Faille de confidentialité | Moyenne | Moyen | Moyen | Encryption TLS et filtrage d'accès |
-| Intégrité des données | Haute | Fort | Elevé | Encryption TLS |
-| Intégrité des serveur | Moyenne | Fort | Elevé | Pare-feu, DMZ, gestion d'accès et validation des configuration |
-| Spam | Haute | Fort | Très elevé | Filtrage des mails |
+| Faille cryptographique (6.2) | Haute | Moyen | Elevé | Mise à jour et encryption TLS |
+| Faille de confidentialité (7.2) | Moyenne | Moyen | Moyen | Encryption TLS et filtrage d'accès |
+| Intégrité des données (7.2) | Haute | Fort | Elevé | Encryption TLS |
+| Intégrité des serveur (7.2) | Moyenne | Fort | Elevé | Pare-feu, DMZ, gestion d'accès et validation des configuration |
+| Spam (7.2) | Haute | Fort | Très elevé | Filtrage des mails |
   
 # Evaluation des risques
 
