@@ -182,6 +182,80 @@ Possibles vulnérabilité:
   
 # Choix et mise en œuvre des contre-mesures pour contrer les risques
 
+## DNSSEC
+
+Le DNSSEC est une extension du DNS qui vise à sécuriser les requêtes DNS. Il utilise le principe de cryptographie asymétrique pour signer les ressources records présents dans les fichiers de zone. Chaque zone dispose d’une paire de clés. La clé privée est utilisée pour créer des signatures pour les ressources records de la zone tandis que la clé publique est utilisée pour valider ces ressources records. 
+
+C’est une extension qui repose sur le principe de chaîne de confiance car il faut s’assurer que le propriétaire de la clé publique est bien la personne qu’elle prétend être. La chaîne de confiance permet donc d’authentifier les clés publiques. La racine, qui se trouve tout en haut de la chaîne de confiance, valide les éléments se trouvant en dessous d’elle dans la hiérarchie en signant leurs clés publiques à l’aide de sa propre clé privée. Les éléments qui se trouvent en dessous de la racine valident ensuite à leur tour les éléments en dessous d’eux en signant leurs clés publiques et ainsi de suite.
+
+Le DNSSEC est mis en place pour contrer les menaces suivantes : 
+* ID spoofing
+* Cache Poisoning
+
+## Serveur de backup
+
+L’utilisation de serveurs de backup est très utile pour permettre à des services essentiels de continuer de tourner au cas où le serveur principal rencontre une panne ou se fait attaquer. Les serveurs de backup sont également utilisés pour stocker des copies de sauvegardes de données importantes ce qui permet de garantir l’intégrité de ces données. 
+
+Les serveurs de backup sont mis en place pour contrer les menaces suivantes : 
+* DOS (Deni Of Service)
+
+## Filtrage d’accès 
+
+Le filtrage d'accès est utilisé pour surveiller le trafic entrant et sortant via des pare-feux et restreindre l’accès à des ressources et/ou données seulement aux utilisateurs qui y sont autorisés. Celui-ci peut autoriser (ou non) l’accès aux ressources de différentes manières. Il est possible de faire du filtrage d’accès en fonction des adresses IP, des ports ou encore des protocoles.
+
+Le filtrage d’accès est mis en place pour contrer les menaces suivantes : 
+* Mauvais contrôle d’accès
+* Faille de confidentialité
+* Intégrité des serveurs
+
+## Isolation des services
+
+Le principe de l’isolation des services est de séparer les différents services utilisés (DNS, web et mail dans notre cas) afin de renforcer la sécurité globale du système. Cela permet d'empêcher qu’un service n’affecte les autres services ou le système en lui-même au cas où il rencontre un problème.
+
+Les différents services présents dans le système doivent être répartis et exécutés dans des environnements bien distincts afin d’éviter les interactions inutiles entre ceux-ci. Ils peuvent être exécutés dans des machines virtuelles, des systèmes physiques ou dans notre cas des conteneurs. 
+
+L’isolation des services est mise en place pour contrer les menaces suivantes : 
+* Mauvais contrôle d’accès
+
+## Mise à jour
+
+Cela paraît peut-être banal, mais les mises à jour sont importantes pour garantir la sécurité des serveurs. Les mises à jour permettent souvent de contrer une faille de sécurité qui a été découverte, ou encore de simplement mettre en place les nouvelles protections de sécurité qui ont été développées. Il vaut donc toujours mieux utiliser des composants et algorithmes qui sont à jour, cela permet de limiter les risques d’attaques et de garantir aux utilisateurs la protection de leurs données.
+
+Les mises à jour sont utilisées pour contrer les menaces suivantes : 
+* Faille cryptographique
+* Scripting inter site (XSS)
+
+## Sécurisation HTTPS
+
+Le HTTPS est une version du protocole HTTP sécurisé par du TLS. TLS est un protocole utilisé pour sécuriser les échanges applicatifs tels que HTTP, SMTP, IMAP/POP ou encore le DNS.
+
+Tout comme le DNSSEC, TLS utilise le principe de cryptographie asymétrique pour authentifier un intervenant (client ou serveur). Un challenge est généré sur base de la clé privée de l’intervenant et sa clé publique est ensuite utilisée pour déchiffrer ce même challenge. 
+
+Les clés publiques sont authentifiées par des autorités de certification. Via sa clé privée, l’autorité de certification signe le hash calculé depuis la clé publique de l’intervenant. Cette signature est ensuite ajoutée à la clé publique de l’intervenant et encodée sous forme de certificat signé. Pour respecter le principe de chaîne de confiance, l’autorité de certification est elle aussi signée par une autre autorité de certification et ainsi de suite jusqu’à arriver à une autorité de certification racine. 
+
+La sécurisation HTTPS est mise en place pour contrer les menaces suivantes : 
+* Faille cryptographique
+
+## Pare-feu
+
+Les pare-feux sont utilisés pour filtrer et contrôler le trafic réseau entrant et sortant. Ils peuvent être configurés avec un ensemble de règles, ce qui leur permettent de déterminer quelles requêtes ils vont laisser passer à travers le trafic réseau et lesquelles ils vont bloquer.
+
+Les pare-feux sont utilisés pour contrer les menaces suivantes : 
+* Scripting inter site (XSS)
+* Intégrité des serveurs
+
+## Encryption TLS
+
+TLS est un protocole utilisé pour sécuriser les échanges applicatifs tels que HTTP, SMTP, IMAP/POP ou encore le DNS. TLS utilise le principe de cryptographie asymétrique. Chaque serveur a besoin d’un certificat TLS pour garantir l’authenticité des clés publiques qui sont utilisées lors des échanges. Comme expliqué dans la partie sécurisation HTTPS, les serveurs peuvent obtenir ces certificats en demandant à des autorités de certification. 
+
+TLS peut être utilisé de manière explicite ou de manière implicite. Si le TLS est utilisé de manière explicite, la connexion est initialement non sécurisée, et le client peut ensuite basculer sur une connexion TLS en utilisant une commande. Si au contraire, le TLS implicite est utilisé, un port spécifique est utilisé et l’échange se réalise directement via une connexion TLS.
+
+L’encryption TLS est mise en place pour contrer les menaces suivantes :
+* Faille cryptographique
+* Faille de confidentialité
+* Intégrité des données
+
+
 # Prévision des risques résiduels et organisation de la réaction en cas d’incident (détection, réaction et récupération)
 
 # Evaluation et maintien les contre-mesures
