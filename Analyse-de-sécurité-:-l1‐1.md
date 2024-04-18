@@ -1,5 +1,4 @@
-1TL1 - HUYBRECHTS Louis ; TROONBEECKX Hugo ; VERBIEST Mateo
-Cette analyse de sécurité porte sur le sous-domaine l1-1.ephec-ti.be du groupe 1 du cours T206 - Administration Systèmes et Réseaux II.
+Cette analyse de sécurité porte sur le sous-domaine l1-1.ephec-ti.be du groupe 1 de la classe L1 du cours T206 - Administration Systèmes et Réseaux II.
 
 # Identification des membres du groupe
 
@@ -177,7 +176,7 @@ Possibles vulnérabilité:
 | Faille cryptographique (6.2) | Haute | Moyen | Elevé | Mise à jour et encryption TLS |
 | Faille de confidentialité (7.2) | Moyenne | Moyen | Moyen | Encryption TLS et filtrage d'accès |
 | Intégrité des données (7.2) | Haute | Fort | Elevé | Encryption TLS |
-| Intégrité des serveur (7.2) | Moyenne | Fort | Elevé | Pare-feu, DMZ, gestion d'accès et validation des configuration |
+| Intégrité des serveurs (7.2) | Moyenne | Fort | Elevé | Pare-feu, DMZ, gestion d'accès et validation des configuration |
 | Spam (7.2) | Haute | Fort | Très elevé | Filtrage des mails |
   
 # Choix et mise en œuvre des contre-mesures pour contrer les risques
@@ -255,7 +254,17 @@ L’encryption TLS est mise en place pour contrer les menaces suivantes :
 * Faille de confidentialité
 * Intégrité des données
 
+## Filtrage anti-spam
+
+Les logiciels anti-spam ont pour but d’inspecter le contenu de chaque message et de les classer en fonction en “autorisé” ou en “spam”. Ils peuvent se placer soit sur un serveur ou soit sur un client mail.
+
+Les filtres des logiciels anti-spam sont basés sur plusieurs algorithmes différents. Il y a d’abord les white-lists qui sont des listes d’adresses email qui sont correctes et pour lesquelles les emails devraient correctement être envoyés. A l’inverse, on retrouve les black-lists qui sont des listes des serveurs et/ou adresses qui sont considérés comme générateurs de spam.
+
+D’autres techniques comme l’analyse heuristique qui utilise des règles sous forme d’expressions régulières pour identifier des patterns ou des mots spécifiques qui indique la présence de spam sont également utilisées
+
+Le filtrage anti-spam est mis en place pour contrer les menaces suivantes :
+* Spam
 
 # Prévision des risques résiduels et organisation de la réaction en cas d’incident (détection, réaction et récupération)
 
-# Evaluation et maintien les contre-mesures
+# Evaluation et maintien des contre-mesures
