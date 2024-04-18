@@ -12,6 +12,7 @@ VERBIEST Mateo    | Correba
 # Schémas réseau
 
 ![Schéma réseau - Analyse de sécurité](https://github.com/Correba/T206/assets/145661967/05276225-f3cf-43cc-92f1-719c8ae40622)
+![Schéma VPS](https://github.com/Correba/T206/assets/145661967/ddf3bfa2-d479-49a9-a8b8-f169855642e1)
 
 # Identification des biens à protéger
 ## Hôte Docker (VPS)
