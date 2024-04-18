@@ -11,6 +11,12 @@ VERBIEST Mateo    | Correba
 
 # Schémas réseau
 
+## Légende
+
+![Schéma réseau - Analyse de sécurité (Légende)](https://github.com/Correba/T206/assets/145661967/608c34ab-4523-457f-b5d9-f21baa95769d)
+
+## Schémas
+
 ![Schéma réseau - Analyse de sécurité](https://github.com/Correba/T206/assets/145661967/05276225-f3cf-43cc-92f1-719c8ae40622)
 ![Schéma VPS](https://github.com/Correba/T206/assets/145661967/ddf3bfa2-d479-49a9-a8b8-f169855642e1)
 
