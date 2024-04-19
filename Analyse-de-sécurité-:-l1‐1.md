@@ -348,3 +348,61 @@ Pour récupérer le service, il faut alors mettre en place ou activer, si il ne 
 Dans le cas ou il faudrait mettre ce serveur en place, une solution serait de récupérer les configurations via une sauvegarde de celles-ci pour les réadapter au nouvel hôte (sécurisation du serveur hôte, adresse IP, nom de l'hôte chez le fournisseur, ...).
 
 # Evaluation et maintien des contre-mesures
+
+## DNSSEC
+
+Bien que le DNSSEC ne peut pas être complet à cause de notre fournisseur d'hôtes (OVH) puisqu'un hôte serveur de ce fournisseur ne peut pas fournir un ressource record DS au domaine parent direct. Toutefois, il est peut être vérifier à l'aide de l'outil [DNSSEC Analyzer](https://dnssec-analyzer.verisignlabs.com/) que tout le reste de la chaîne de vérification est fonctionnel.  
+
+Une solution serait d'avoir notre propre hôte indépendant à terme. Ce ne sera pas notre cas ici.
+
+## Serveur de backup
+
+Le domaine n'a, pour le moment, pas de serveur de backup. Il reste, dans le groupe, encore deux hôtes serveurs (VPS) libres qui peuvent être utilisés pour se faire. Au sein des TPs ultérieurs, un de ces hôtes sera surement mis en place comme serveur de backup. Il est toutefois à noter que les hôtes serveurs libres sont du même fournisseur d'hôtes (OVH).
+
+## Filtrage d’accès 
+
+Faute d'informations à privatiser, le filtrage d'accès n'est pas spécialement utilisé ici. La seule réelle limite d'accès vient de sortir fichier comme la configuration du service mail dont les autorisations sont mises en écriture et en lecture uniquement aux administrateurs du hôte serveur. A noter que seule les personnes ayant soit le mot de passe soit la clé privé d'accès de l'hôte serveur peuvent accéder au VPS. A Chaque utilisateur du service mail, il est demandé un et de passe pour sécuriser leur compte.  
+  
+Lorsque des données privées seront mises en ligne sur le serveur, plus de filtrage d'accès devront être mis en place comme de la création de type d'utilisateurs donnant accès à des données spécifiques. De telles méthodes pourraient d'ailleurs être mises en place sur un reverse proxy via un autre hôte serveur.
+
+## Isolation des services
+
+Ici, l'isolation est faite via des dockers : un pour le service DNS, 3 pour le web et un pour le mail. Ainsi, si un plante, les autres peuvent toujours tourner en arrière plan. Le principal problème vient de l'hôte serveur : si le VPS plante, tous les services plantent. La solution qui devrait alors être mis en place est la création d'un serveur de backup (voir partie précédente).
+
+## Mise à jour
+
+Les principaux algorithmes à mettre à jour sont nos logiciels et les images Docker. Docker se met régulièrement à jour de lui-même. Pour ce qui est des images, il est donc du devoir des administrateurs de tester chaque nouvel mise à jour pour chaque image ici utilisée afin de mettre à jour les Dockerfile après vérification. Dans le cas où la nouvelle version d'une image ne fonctionne plus avec nos services, il sera alors nécessaire de mettre à jour la configuration pour permettre la meilleure longévité à nos services.
+
+## Sécurisation HTTPS
+
+Puisque, pour notre service web, le port 80 est utilisé et donc le service HTTP mais aussi le protocole de communication sécurisé TLS, notre service web est bien sécurisé en HTTPS. Pour plus d'informations sur l'évaluation et la maintenance de ce service, je vous dirige vers la partie dédié au cryptage TLS.
+
+## Pare-feu
+
+Le seul parfait qui protège nos serveurs protège l'hôte serveur de l'extérieur. C'est un pare-feu géré par le logiciel Fail2Ban. Celui-ci accompagne la sécurité mise en place par le fournisseur de notre hôte serveur via un pare-feu applicatif propre.  
+
+A terme, il pourrait être intéressant de mettre d'autre pare-feu en fonction des accès donnés à certains de nos services. Cette mise à jour devrait alors être faite sur un serveur secondaire ou encore sur un reverse proxy qui pourrait être mis en place sur d'autres hôtes serveurs.
+
+## Encryption TLS
+
+Le protocole TLS a été active sur nos service à l'aide de l'autorité de certification "Let's Encrypt" via l'outil "certbot" qui a fourni les clé publiques et privées nécessaires à l'authentification des différents services. Pour être validé, "Let's Encrypt" a demandé de solutionner un challenge qu'il a fourni. La preuve de cette solution est présente dans la zone DNS de notre domaine.  
+  
+Le certificat doit être renouvelé tous les 30 à 60 jours. Il sera donc nécessaire soit de renouveler manuellement, soit de renouveler le certificat via un autre outil comme un conteneur Docker. C'est la solution qui sera ici mis en place à terme. Il en est de même concernant la maintenance du service HTTPS.
+
+## Filtrage anti-spam
+
+Au sein du service mail, plusieurs sécurités anti-spam ont été mise en place. Pour ne pas faire notre service un "Open relay" qui accepteraient d'envoyer des requêtes ne provenant pas du domaine ou de recevoir des requêtes non destinées au domaine, SPF a été mis en place. Afin de signer les mails envoyés par le domaine, le service DKIM a été mis en place. Via le service DMARC, le service mail sait qu'il doit mettre les mails reçus vus comme des spams en quarantaine dans une boîte propre. Il sait aussi qu'en cas de suspicion de spam, il doit envoyer une requête à l'adresse maîtresse (postmaster) du domaine. Afin de vérifier les mails sortant, le protocole SpamAssassin a été configuré dans le fichier d'environnement du service mail.  
+  
+A terme, il pourrait être intéressant de crypter de bout en bout toutes communications mails via PGP ou S-MIME.
+
+## Sauvegarde des configurations de l'hôte VPS
+
+La configuration du hôte serveur est régulièrement mis à jour sur [un GitHub dédié](https://github.com/Correba/T206) et est régulièrement mis à jour. Pour le moment, le projet est en public. A terme il faudra le rendre privé et donner accès uniquement aux personnes concernées (administrateurs et évaluateurs).  
+  
+Le projet étant un projet de cours, il est nécessaire de passer par une plateforme de partage de code. Au mieux, il faudrait limiter l'accès à la configuration de l'hôte serveur dans un intranet privé à l'équipe.
+
+## Mise en paramètres des requêtes SQL
+
+Ici, il n'y pas de requêtes SQL directement dans le code. Les seules requêtes présentes sont paramètres à l'aide de variables d'environnement cachées dans un fichier caché dédié. L'injection de requêtes SQL malveillantes est donc ici impossible.  
+  
+Lors de l'amélioration den nos services, il faudra continuer à tenir une telle sécurité en place pour les autres requêtes.
