@@ -288,14 +288,24 @@ Le filtrage anti-spam est mis en place pour contrer les menaces suivantes :
 
 ## Sauvegarde des configurations de l'hôte VPS
 
-Garder une sauvegarde dite "back-up" des différentes configurations des services disponibles sur l'hôte serveur semble essentiel en cas de perte ou d'indisponibilité de celui-ci.
-
-La solution peut être de garder une copie soit sur un disque-dur soit sur un répertoire de partage de code (comme GitHub) en privé. Les deux solutions ont leurs défauts : la première peut poser des problèmes en cas de dommages sur le disque-dur et la seconde pourrait amener à une fuite des données en cas de mauvaise configuration du partage privé ou en cas de piratage du site hôte.
-
+Garder une sauvegarde dite "back-up" des différentes configurations des services disponibles sur l'hôte serveur semble essentiel en cas de perte ou d'indisponibilité de celui-ci.  
+  
+La solution peut être de garder une copie soit sur un disque-dur soit sur un répertoire de partage de code (comme GitHub) en privé. Les deux solutions ont leurs défauts : la première peut poser des problèmes en cas de dommages sur le disque-dur et la seconde pourrait amener à une fuite des données en cas de mauvaise configuration du partage privé ou en cas de piratage du site hôte.  
+  
 La sauvegarde des configurations de l'hôte VPS est mis en place pour contrer les menaces suivantes : 
 * Intégrité des hôtes
 
+## Mise en paramètres des requêtes SQL
+
+Laisser des requêtes SQL en brut dans un code public peut amener au détournement de ces requêtes pour d'autres comme le fait de récupérer les données ou encore l'arrêt de certains services.  
+  
+En mettant en paramètres certaines requêtes, il ne devient plus possible d'ajouter des commandes telles quelles à la suite car ces requêtes ne sont pas valides d'elles-mêmes. Une solution supplémentaire peut être de mettre ces aramètres dans un fichier caché privé, ce qui rajoute de la sécurité.  
+  
+La mise en paramètres des requêtes SQL est mis en place pour contrer les menaces suivantes : 
+* Attaque par injection
 
 # Prévision des risques résiduels et organisation de la réaction en cas d’incident (détection, réaction et récupération)
+
+##
 
 # Evaluation et maintien des contre-mesures
