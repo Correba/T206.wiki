@@ -263,6 +263,7 @@ Les pare-feux sont utilisés pour filtrer et contrôler le trafic réseau entran
 Les pare-feux sont utilisés pour contrer les menaces suivantes : 
 * Scripting inter site (XSS)
 * Intégrité des serveurs
+* DoS (Denial of Service)
 
 ## Encryption TLS
 
@@ -299,13 +300,51 @@ La sauvegarde des configurations de l'hôte VPS est mis en place pour contrer le
 
 Laisser des requêtes SQL en brut dans un code public peut amener au détournement de ces requêtes pour d'autres comme le fait de récupérer les données ou encore l'arrêt de certains services.  
   
-En mettant en paramètres certaines requêtes, il ne devient plus possible d'ajouter des commandes telles quelles à la suite car ces requêtes ne sont pas valides d'elles-mêmes. Une solution supplémentaire peut être de mettre ces aramètres dans un fichier caché privé, ce qui rajoute de la sécurité.  
+En mettant en paramètres certaines requêtes, il ne devient plus possible d'ajouter des commandes telles quelles à la suite car ces requêtes ne sont pas valides d'elles-mêmes. Une solution supplémentaire peut être de mettre ces paramètres dans un fichier caché privé, ce qui rajoute de la sécurité.  
   
 La mise en paramètres des requêtes SQL est mis en place pour contrer les menaces suivantes : 
 * Attaque par injection
 
 # Prévision des risques résiduels et organisation de la réaction en cas d’incident (détection, réaction et récupération)
 
-##
+Seront listées ici les risques qui ne sont pas encore pris en compte dans la configuration actuelle des services.
+
+## DoS (Denial of Service)
+
+### Détection
+
+Une attaque Dos peut être détecter en cas d'arrêt net des services. Le serveur ne répond alors plus.  
+  
+Une première solution peut être l'utilisation d'un pare-feu, ici Fail2Ban, afin d'empêcher à moindre mesure certaines connexions louches à l'hôte serveur (VPS). Celle-ci peut ne pas suffire.  
+
+### Réaction 
+
+Une attaque DoS signifie soit que les données du serveur hôte ont été récupérées soit les données sur fournisseur d'hôtes ont été récupérées. En fonction, il est intéressant de contacter le fournisseur pour avertir de la potentielle faille afin que celui-ci renforce son infrastructure anti-DoS.
+
+### Récupération
+
+Afin de récupérer les services, il est alors recommandé de changer d'hôte serveur (ou même de fournisseur d'hôtes). Pour faire ceci, il faudra alors récupérer les configurations via une sauvegarde de celles-ci pour les réadapter au nouvel hôte (sécurisation du serveur hôte, adresse IP, nom de l'hôte chez le fournisseur, ...).  
+  
+Une autre solution peut être d'adapter le pare-feu aux nouveaux besoins afin d'observer un changement. Cette contre-mesure et plus simple d'application mais promet moins d'efficacité.
+
+## Intégrité des hôtes
+
+### Détection
+
+Un soucis dans l'intégrité des hôtes serveurs (VPS) amène à un arrêt net des services. Le serveur ne répond alors plus.  
+  
+Ce problème peut techniquement aussi être détecter via les informations dans le cas ou le soucis d'intégrité ne provient pas d'un unique hôte mais d'un fournisseur entier.
+
+### Réaction
+
+Un soucis dans l'intégrité des service signifie soit un problème sur l'hôte seul soit un problème chez son fournisseur. En fonction, il est intéressant de contacter le fournisseur pour avertir de la potentielle faille afin que celui-ci renforce son infrastructure anti-DoS.  
+  
+Il peut être intéressant de mettre en place préventivement un hôte serveur de secours, dit de "backup", sur le domaine pour prendre en charge les services en cas de soucis. Pour encore plus de sécurité, il est même recommandé de récupérer un hôte chez un autre fournisseur.   
+
+### Récupération
+
+Pour récupérer le service, il faut alors mettre en place ou activer, si il ne l'est pas, le serveur de backup. Pour ceci on pourrait passer par un Load Balancer qui renverrait les requêtes au serveur encore intact.  
+  
+Dans le cas ou il faudrait mettre ce serveur en place, une solution serait de récupérer les configurations via une sauvegarde de celles-ci pour les réadapter au nouvel hôte (sécurisation du serveur hôte, adresse IP, nom de l'hôte chez le fournisseur, ...).
 
 # Evaluation et maintien des contre-mesures
