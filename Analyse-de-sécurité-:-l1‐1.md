@@ -64,6 +64,12 @@ Possibles vulnérabilité:
 - Faiblesse dans le traitement des requêtes DNS
 - Vulnérabilités d'amplification DNS 
 
+### Faille d'intégrité des hôtes serveurs
+En cas de dysfonctionnement de l'hôte serveur (VPS) ou du fournisseur des hôtes serveurs (OVH), le serveur DNS devient indisponible et les données des serveurs peuvent être complètement perdues.  
+Possibles vulnérabilité:
+- Indisponibilités des services DNS
+- Perte des données web (zones, configuration, domaines, ...)
+
 ## Serveur web
 ### DOS (Denial Of Service)
 Les attaques par déni de service peuvent affecter les serveurs DNS, Web et de messagerie de différentes manières, compromettant ainsi leur disponibilité et leur capacité à répondre aux demandes légitimes.  
@@ -97,6 +103,12 @@ Les attaques XSS (Cross-Site Scripting) exploitent les failles de sécurité dan
 Possibles vulnérabilité:
 - Manque de validation des entrées utilisateur
 - Absence de stratégies de sécurité au niveau du navigateur
+
+### Faille d'intégrité des hôtes serveurs
+En cas de dysfonctionnement de l'hôte serveur (VPS) ou du fournisseur des hôtes serveurs (OVH), le serveur web devient indisponible et les données des serveurs peuvent être complètement perdues.  
+Possibles vulnérabilité:
+- Indisponibilités des services webs
+- Perte des données web (pages, bases de données, configuration, ...)
 
 ## Serveur mail
 ### DOS (Denial Of Service)
@@ -135,13 +147,19 @@ Possibles vulnérabilité:
 - Absence de chiffrement de bout en bout
 - Manque de vérification des signatures numériques
 
-### Faille d’intégrité des serveur
-Les failles d'intégrité des serveurs de messagerie peuvent compromettre la sécurité et la fiabilité des e-mails stockés et transitant à travers ces serveurs.  
+### Faille d’intégrité du services mails
+Les failles d'intégrité des services de messagerie peuvent compromettre la sécurité et la fiabilité des e-mails stockés et transitant à travers ces services.  
 Possibles vulnérabilité:
-- Vulnérabilités dans les logiciels de serveur de messagerie
+- Vulnérabilités dans les logiciels de service de messagerie
 - Accès non autorisé aux boîtes aux lettres
 - Mauvaise configuration
 - Mauvaise gestion des sauvegardes
+
+### Faille d'intégrité des hôtes serveurs
+En cas de dysfonctionnement de l'hôte serveur (VPS) ou du fournisseur des hôtes serveurs (OVH), le serveur mail devient indisponible et les données des serveurs peuvent être complètement perdues.  
+Possibles vulnérabilité:
+- Indisponibilités des services mails
+- Perte des données mails (utilisateurs, historique des mails, configuration, ...)
 
 ### Spam
 Les spams sont des messages électroniques non sollicités et souvent malveillants qui peuvent entraîner une surcharge des serveurs de messagerie, perturber les utilisateurs légitimes, et présenter des risques pour la sécurité des données.  
@@ -158,6 +176,7 @@ Possibles vulnérabilité:
 | ID spoofing (5.2.1) | Faible | Fort | Moyen| DNSSEC |
 | Cache Poisoning (5.2.1) | Faible | Fort | Moyen| DNSSEC |
 | DOS (Deni Of Service) (5.2.2) | Moyenne | Fort | Elevé | Serveur de backup |
+| Intégrité des hôtes | Faible | Fort | Moyen | Serveur de backup, Sauvegarde des configurations |
 
 ## Serveur web
 | Menace | Probabilité | Impact | Estimation du risque | Contre-mesure |
@@ -167,6 +186,7 @@ Possibles vulnérabilité:
 | Faille cryptographique (6.2) | Haute | Moyen | Elevé | Mise à jour et sécurisation HTTPS |
 | Attaque par injection | Faible | Fort | Moyen | Sécurisation des champs inputs et requête paramètre |
 | Scripting inter site (XSS) | Faible | Moyen | Moyen | Mise à jour, surveillance et pare-feu adéquat |
+| Intégrité des hôtes | Faible | Fort | Moyen | Serveur de backup, Sauvegarde des configurations |
 
 ## Serveur mail
 | Menace | Probabilité | Impact | Estimation du risque | Contre-mesure |
@@ -176,7 +196,8 @@ Possibles vulnérabilité:
 | Faille cryptographique (6.2) | Haute | Moyen | Elevé | Mise à jour et encryption TLS |
 | Faille de confidentialité (7.2) | Moyenne | Moyen | Moyen | Encryption TLS et filtrage d'accès |
 | Intégrité des données (7.2) | Haute | Fort | Elevé | Encryption TLS |
-| Intégrité des serveurs (7.2) | Moyenne | Fort | Elevé | Pare-feu, DMZ, gestion d'accès et validation des configuration |
+| Intégrité des services mails (7.2) | Moyenne | Fort | Elevé | Pare-feu, DMZ, gestion d'accès et validation des configuration |
+| Intégrité des hôtes | Faible | Fort | Moyen | Serveur de backup, Sauvegarde des configurations |
 | Spam (7.2) | Haute | Fort | Très elevé | Filtrage des mails |
   
 # Choix et mise en œuvre des contre-mesures pour contrer les risques
