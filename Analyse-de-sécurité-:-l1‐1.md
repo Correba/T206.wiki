@@ -286,6 +286,16 @@ D’autres techniques comme l’analyse heuristique qui utilise des règles sous
 Le filtrage anti-spam est mis en place pour contrer les menaces suivantes :
 * Spam
 
+## Sauvegarde des configurations de l'hôte VPS
+
+Garder une sauvegarde dite "back-up" des différentes configurations des services disponibles sur l'hôte serveur semble essentiel en cas de perte ou d'indisponibilité de celui-ci.
+
+La solution peut être de garder une copie soit sur un disque-dur soit sur un répertoire de partage de code (comme GitHub) en privé. Les deux solutions ont leurs défauts : la première peut poser des problèmes en cas de dommages sur le disque-dur et la seconde pourrait amener à une fuite des données en cas de mauvaise configuration du partage privé ou en cas de piratage du site hôte.
+
+La sauvegarde des configurations de l'hôte VPS est mis en place pour contrer les menaces suivantes : 
+* Intégrité des hôtes
+
+
 # Prévision des risques résiduels et organisation de la réaction en cas d’incident (détection, réaction et récupération)
 
 # Evaluation et maintien des contre-mesures
