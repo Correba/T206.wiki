@@ -110,6 +110,11 @@ Possibles vulnérabilité:
 - Indisponibilités des services webs
 - Perte des données web (pages, bases de données, configuration, ...)
 
+### Mauvaise réputation de l'entreprise
+Si l'entreprise ne prévoit pas assez de protocole pour prouver son intégrité et sa crédibilité dans la gestion de ses sites web, celle-ci peut perdre toute crédibilité dans son environnement.  
+Possibles vulnérabilité:
+- Manque de vérification des signatures numériques
+
 ## Serveur mail
 ### DOS (Denial Of Service)
 Les attaques par déni de service peuvent affecter les serveurs DNS, Web et de messagerie de différentes manières, compromettant ainsi leur disponibilité et leur capacité à répondre aux demandes légitimes.  
@@ -168,6 +173,13 @@ Possibles vulnérabilité:
 - Listes de diffusion non sécurisées
 - Absence de surveillance et de gestion des activités suspectes
 - Mauvaise gestion des adresses e-mail
+
+### Mauvaise réputation de l'entreprise
+Si l'entreprise ne prévoit pas assez de protocole pour prouver son intégrité et sa crédibilité dans la gestion de ses mails, celle-ci peut perdre toute crédibilité dans son environnement.  
+Possibles vulnérabilité:
+- Mauvaise configuration du serveur mail
+- Serveur marqué comme "Open Relay"
+- Manque de vérification des signatures numériques
   
 # Evaluation des risques
 ## Serveur DNS
@@ -187,6 +199,7 @@ Possibles vulnérabilité:
 | Attaque par injection | Faible | Fort | Moyen | Sécurisation des champs inputs et requête paramètre |
 | Scripting inter site (XSS) | Faible | Moyen | Moyen | Mise à jour, surveillance et pare-feu adéquat |
 | Intégrité des hôtes | Faible | Fort | Moyen | Serveur de backup, Sauvegarde des configurations |
+| Mauvaise réputation de l'entreprise | Faible | Fort | Faible | Mise à jour et sécurisation HTTPS |
 
 ## Serveur mail
 | Menace | Probabilité | Impact | Estimation du risque | Contre-mesure |
@@ -199,6 +212,7 @@ Possibles vulnérabilité:
 | Intégrité des services mails (7.2) | Moyenne | Fort | Elevé | Pare-feu, DMZ, gestion d'accès et validation des configuration |
 | Intégrité des hôtes | Faible | Fort | Moyen | Serveur de backup, Sauvegarde des configurations |
 | Spam (7.2) | Haute | Fort | Très elevé | Filtrage des mails |
+| Mauvaise réputation de l'entreprise | Faible | Fort | Faible | Encryption TLS, Filtrage d'accès, Signature des mails |
   
 # Choix et mise en œuvre des contre-mesures pour contrer les risques
 
@@ -255,6 +269,7 @@ Les clés publiques sont authentifiées par des autorités de certification. Via
 
 La sécurisation HTTPS est mise en place pour contrer les menaces suivantes : 
 * Faille cryptographique
+* Mauvaise réputation de l'entreprise
 
 ## Pare-feu
 
@@ -275,6 +290,7 @@ L’encryption TLS est mise en place pour contrer les menaces suivantes :
 * Faille cryptographique
 * Faille de confidentialité
 * Intégrité des données
+* Mauvaise réputation de l'entreprise
 
 ## Filtrage anti-spam
 
@@ -304,6 +320,13 @@ En mettant en paramètres certaines requêtes, il ne devient plus possible d'ajo
   
 La mise en paramètres des requêtes SQL est mis en place pour contrer les menaces suivantes : 
 * Attaque par injection
+
+## Signature des mails
+
+Une manière de vérifier qu’un email provenant de notre domaine est bien valide consiste à intégrer une signature électronique à chaque message sortant.  Ce principe est mis en oeuvre via de la cryptographie asymétrique par le mécanisme DomainKeys Identified Mail (DKIM). Pour vérifier qu’un email est bien autorisé, un intervenant extérieur peut demander la clé publique du domaine à son serveur SOA, et grâce à cette clé publique, vérifier la validité de la signature.  
+  
+La signature des mails du domaine est mis en place pour contrer les menaces suivantes : 
+* Mauvaise réputation de l'entreprise
 
 # Prévision des risques résiduels et organisation de la réaction en cas d’incident (détection, réaction et récupération)
 
@@ -406,3 +429,9 @@ Le projet étant un projet de cours, il est nécessaire de passer par une platef
 Ici, il n'y pas de requêtes SQL directement dans le code. Les seules requêtes présentes sont paramètres à l'aide de variables d'environnement cachées dans un fichier caché dédié. L'injection de requêtes SQL malveillantes est donc ici impossible.  
   
 Lors de l'amélioration den nos services, il faudra continuer à tenir une telle sécurité en place pour les autres requêtes.
+
+## Signature des mails sortants
+
+Au sein du service mail, une politique de signature des mails sortants a été mis en place avec le protocole DKIM. Pour vérifier qu’un email est bien autorisé, un intervenant extérieur peut demander la clé publique du domaine à son serveur SOA, et grâce à cette clé publique, vérifier la validité de la signature.  
+  
+A terme, il pourrait être intéressant de crypter de bout en bout toutes communications mails via PGP ou S-MIME.
