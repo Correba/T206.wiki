@@ -347,6 +347,14 @@ Pour l'accès à la base de données d'une API qui doit lire des données, il fa
 L'octroi de droits minimaux aux utilisateurs est mis en place pour contrer les menaces suivantes : 
 - Altération/violation des données
 
+## Sauvegarde de la base de données
+Sauvegarder la base de données via des "backup" est très utile pour permettre à des services essentiels de continuer de tourner en cas de corruption ou de perte de données dans la base de données principales.
+
+La sauvegarde doit être protégée, via une limitation d'accès et/ou un firewall, et régulièrement mise à jour afin de garantir sa sécurité optimale.
+
+L’isolation physique de la base de données est mise en place pour contrer les menaces suivantes :
+- Corruption de données
+
 # Prévision des risques résiduels et organisation de la réaction en cas d’incident (détection, réaction et récupération)
 
 Seront listées ici les risques qui ne sont pas encore pris en compte dans la configuration actuelle des services.
