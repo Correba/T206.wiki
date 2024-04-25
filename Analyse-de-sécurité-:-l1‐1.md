@@ -200,6 +200,7 @@ Possibles vulnérabilité:
 | Scripting inter site (XSS) | Faible | Moyen | Moyen | Mise à jour, surveillance et pare-feu adéquat |
 | Intégrité des hôtes | Faible | Fort | Moyen | Serveur de backup, Sauvegarde des configurations |
 | Mauvaise réputation de l'entreprise | Faible | Fort | Faible | Mise à jour et sécurisation HTTPS |
+| Altération/violation des données | Moyen | Fort | Moyen | Isolation virtuelle de la base de données, Attribution des privilèges minimum aux utilisateurs |
 
 ## Serveur mail
 | Menace | Probabilité | Impact | Estimation du risque | Contre-mesure |
@@ -327,6 +328,24 @@ Une manière de vérifier qu’un email provenant de notre domaine est bien vali
   
 La signature des mails du domaine est mis en place pour contrer les menaces suivantes : 
 * Mauvaise réputation de l'entreprise
+
+## Isolation virtuelle de la base de données
+
+Dans le cas d’un site dynamique qui est utilisé avec une base de données liée, il est important de séparer le serveur web et la base de données. Nous pouvons utiliser des conteneurs Docker afin de séparer virtuellement le serveur web et la base de données dans des environnements isolés. Comme elle contient des données sensibles, la base de données ne peut absolument pas être accessible depuis l’extérieur.
+
+En utilisant l’isolation virtuelle du serveur web et de la base de données via des conteneurs Docker, la sécurité générale de l’infrastructure est améliorée. Le risque de subir une attaque visant à voler ou compromettre des informations stockées dans la base de données est considérablement réduit. 
+
+L’isolation virtuelle de la base de données est mise en place pour contrer les menaces suivantes :
+- Altération/violation des données
+
+## Attribution des privilèges minimum aux utilisateurs 
+
+L'utilisation d'une base de données implique la création d'utilisateur de cette base. Ainsi, pour chaque type d'accès qui sera nécessaire à cette base de données, il est utile de créer un utilisateur spécifique à cette tâche dont l'accès aux données, qui peuvent être sensibles et sont primordiales au service mis en place, est limité à ses tâches uniquement.
+
+Pour l'accès à la base de données d'une API qui doit lire des données, il faudra créer un utilisateur n'ayant le droit de lecture uniquement sur les tables concernées par l'utilisation de l'API. Il est inutile est risqué de permettre l'écriture de nouvelles données ou même la suppression de données actuelles à cette API.
+
+L'octroi de droits minimaux aux utilisateurs est mis en place pour contrer les menaces suivantes : 
+- Altération/violation des données
 
 # Prévision des risques résiduels et organisation de la réaction en cas d’incident (détection, réaction et récupération)
 
