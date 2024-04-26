@@ -200,7 +200,7 @@ Possibles vulnérabilité:
 | Scripting inter site (XSS) | Faible | Moyen | Moyen | Mise à jour, surveillance et pare-feu adéquat |
 | Intégrité des hôtes | Faible | Fort | Moyen | Serveur de backup, Sauvegarde des configurations |
 | Mauvaise réputation de l'entreprise | Faible | Fort | Faible | Mise à jour et sécurisation HTTPS |
-| Altération/violation des données | Moyen | Fort | Moyen | Isolation virtuelle de la base de données, Attribution des privilèges minimum aux utilisateurs |
+| Altération/violation des données | Moyen | Fort | Moyen | Isolation de la base de données, Attribution des privilèges minimum aux utilisateurs |
 
 ## Serveur mail
 | Menace | Probabilité | Impact | Estimation du risque | Contre-mesure |
@@ -329,11 +329,11 @@ Une manière de vérifier qu’un email provenant de notre domaine est bien vali
 La signature des mails du domaine est mis en place pour contrer les menaces suivantes : 
 * Mauvaise réputation de l'entreprise
 
-## Isolation virtuelle de la base de données
+## Isolation de la base de données
 
-Dans le cas d’un site dynamique qui est utilisé avec une base de données liée, il est important de séparer le serveur web et la base de données. Nous pouvons utiliser des conteneurs Docker afin de séparer virtuellement le serveur web et la base de données dans des environnements isolés. Comme elle contient des données sensibles, la base de données ne peut absolument pas être accessible depuis l’extérieur.
+Dans le cas d’un site dynamique qui est utilisé avec une base de données liée, il est important de séparer le serveur web et la base de données. Nous pouvons utiliser des conteneurs Docker afin de séparer virtuellement le serveur web et la base de données dans des environnements isolés ou les séparer physiquement via un autre serveur. Comme elle contient des données sensibles, la base de données ne peut absolument pas être accessible depuis l’extérieur.
 
-En utilisant l’isolation virtuelle du serveur web et de la base de données via des conteneurs Docker, la sécurité générale de l’infrastructure est améliorée. Le risque de subir une attaque visant à voler ou compromettre des informations stockées dans la base de données est considérablement réduit. 
+En utilisant l’isolation du serveur web et de la base de données via des conteneurs Docker, la sécurité générale de l’infrastructure est améliorée. Le risque de subir une attaque visant à voler ou compromettre des informations stockées dans la base de données est considérablement réduit. 
 
 L’isolation virtuelle de la base de données est mise en place pour contrer les menaces suivantes :
 - Altération/violation des données
@@ -353,7 +353,7 @@ Sauvegarder la base de données via des "backup" est très utile pour permettre 
 La sauvegarde doit être protégée, via une limitation d'accès et/ou un firewall, et régulièrement mise à jour afin de garantir sa sécurité optimale.
 
 L’isolation physique de la base de données est mise en place pour contrer les menaces suivantes :
-- Corruption de données
+- Altération/violation des données
 
 # Prévision des risques résiduels et organisation de la réaction en cas d’incident (détection, réaction et récupération)
 
@@ -462,3 +462,16 @@ Lors de l'amélioration den nos services, il faudra continuer à tenir une telle
 Au sein du service mail, une politique de signature des mails sortants a été mis en place avec le protocole DKIM. Pour vérifier qu’un email est bien autorisé, un intervenant extérieur peut demander la clé publique du domaine à son serveur SOA, et grâce à cette clé publique, vérifier la validité de la signature.  
   
 A terme, il pourrait être intéressant de crypter de bout en bout toutes communications mails via PGP ou S-MIME.
+
+## Isolation de la base de données
+
+La base de données est indispensable et critique aux services. Dans ce cas-ci, la base de données n'est isolée que virtuellement via un conteneurs Docker qui n'est lié qu'à 2 autres conteneurs via un réseau Docker et plusieurs volumes.  
+
+A terme, il pourrait être intéressant d'isoler la base de données plus efficacement via un isolement physique en hébergeant la base de données sur un autre hôte serveur, lui-même protéger par un pare-feu propre.
+
+## Attribution des privilèges minimum aux utilisateurs
+
+La base de données est, dans ce cas-ci, la base de données est uniquement parcourue en lecture pas une API écrite en PHP afin de fournir les données de la base de données "woodytoys". Pour se faire, il a été créé un utilisateur 'wt-user'@'php%' identifié 'wt-pwd' qui n'a donc que les droits de lecture sur l'ensemble des tables de la base de données "woodytoys".  
+  
+Il serait plus propre de n'octroyer le droit de lecture uniquement aux tables lues. Dans ce cas-ci, toutes les tables sont lues donc ça n'amène à aucun risque réel.  
+Quand d'autres utilisations de la base de données seront mises en place, il faudra ainsi ajouter d'autres utilisateurs avec des droits limités pour chacune d'elles.
