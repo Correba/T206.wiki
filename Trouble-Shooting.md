@@ -23,5 +23,7 @@
 <br><img width="600" alt="python_main_redis" src="https://github.com/Correba/T206/assets/132346999/b94644e1-fa13-4d25-a839-91846b63ef47"><br>
 
 ## Correction du problème et validation de la solution
-<br><img width="600" alt="python-main-redis-fixed-1" src="https://github.com/Correba/T206/assets/132346999/9d7d9124-ae11-4ed5-9853-8161ef9b81f7"><br>
-<br><img width="600" alt="python-main-redis-fixed-2" src="https://github.com/Correba/T206/assets/132346999/5a77dacf-7591-4c4a-8ede-ae5292f75109"><br>
+<br><img width="600" alt="python-main-redis-fixed-1" src="https://github.com/Correba/T206/assets/132346999/14874434-2284-4cad-bb1f-e96afe971777"><br>
+<br><img width="600" alt="python-main-redis-fixed-2" src="https://github.com/Correba/T206/assets/132346999/1f0ac65f-2e97-45b5-857b-96c6604864f2"><br>
+<br><img width="600" alt="python-main-redis-fixed-3" src="https://github.com/Correba/T206/assets/132346999/6b38a678-dbc2-4f19-9ad3-545c91807374"><br>
+<br><img width="600" alt="python-main-redis-fixed-4" src="https://github.com/Correba/T206/assets/132346999/5eb8f186-b98f-4b56-ba74-e39017927d50"><br>
