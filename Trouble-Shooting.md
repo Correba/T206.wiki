@@ -1,12 +1,15 @@
 # Déconnexion de la cache Redis
+
 ## Observation du problème
-Au bout d'un certain temps d'utilisation de la page "Woody Stuff", quand un calcul lourd est demandé, celui-ci ne se produit pas. Il en est de même pour toutes les requêtes liées à la cache (demande d'un calcul léger, ajout d'un produit, demande du dernier produit, commande d'un produit et vérification de l'identifiant de la commande).
 
+Après une certaine période d'inactivité sur la page "Woody Stuff", la connexion à la cache Redis est perdue. En conséquence, les requêtes associées à la cache telles que le "Heavy computation" et le "Get last product" renvoient une erreur 500 (Internal Server Error).
 
-## Identification du problème
+## Analyse des symptômes, identification et explication du problème
+
 Cette partie présente comment le problème a été identifié. Pour chaque outil / commande utilisée, un sous-chapitre présentera cette outil et ce qu'il nous a permit d'analyser.
 
 ### Docker service ls
+
 `docker service ls` permet d'afficher des informations concernant l'ensemble des services du Docker swarm actuel. Les informations affichés pour chaque service sont leur identifiant, leur nom, leur mode actuel, le nombre de replicas total du service comparé au nombre de replicas en ligne, le nom de l'image utilisée et les ports ouverts.  
   
 Dans notre cas, aucun service n'a crashé. Le problème ne vient donc pas des services ou des conteneurs Docker.  
@@ -14,6 +17,7 @@ Dans notre cas, aucun service n'a crashé. Le problème ne vient donc pas des se
 <br><img width="894" alt="service-ls" src="https://github.com/Correba/T206/assets/132346999/e89a62d7-7309-4cb1-95b5-5287adaa7a7c"><br>
 
 ### Docker service logs
+
 * Redis
 <br><img width="1200" alt="service-logs-redis" src="https://github.com/Correba/T206/assets/132346999/10a7d79f-6dbb-4e80-b85c-a0819c6633e4"><br>
 * API
@@ -21,6 +25,7 @@ Dans notre cas, aucun service n'a crashé. Le problème ne vient donc pas des se
 <br><img width="1200" alt="service-logs-api-2" src="https://github.com/Correba/T206/assets/132346999/88028aca-a4e5-4e9a-a8e6-be1fdd35a0cc"><br>
 
 ### Docker service inspect
+
 * Redis
 <br><img width="497" alt="service-inspect-redis" src="https://github.com/Correba/T206/assets/132346999/87f39d7a-ecd7-4bd7-82c0-1bd699b5ab15"><br>
 * API (IP)
@@ -33,7 +38,6 @@ Dans notre cas, aucun service n'a crashé. Le problème ne vient donc pas des se
 ![WIreshark_requests_fail](https://github.com/Correba/T206/assets/145661967/761be076-1538-4b17-b051-aa8864c5a6d7)
 ![Wireshark_fail](https://github.com/Correba/T206/assets/145661967/2cc17039-37db-4988-a528-405ab88d340d)
 
-## Analyse des symptômes, identification et explication du problème
 <br><img width="600" alt="python_main_redis" src="https://github.com/Correba/T206/assets/132346999/b94644e1-fa13-4d25-a839-91846b63ef47"><br>
 
 ## Correction du problème et validation de la solution
@@ -46,5 +50,3 @@ Dans notre cas, aucun service n'a crashé. Le problème ne vient donc pas des se
 
 ![Wireshark_requests_success](https://github.com/Correba/T206/assets/145661967/4ad52822-2af7-4c1a-999b-dc2da0451cf0)
 ![Wireshark_success](https://github.com/Correba/T206/assets/145661967/d55f6048-3971-428d-8e90-a10b0fe57c50)
-
-
