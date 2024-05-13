@@ -45,12 +45,21 @@ L'erreur provient d'une déconnexion du service d'API à la cache Redis.
 <br><img width="1200" alt="service-logs-api-2" src="https://github.com/Correba/T206/assets/132346999/88028aca-a4e5-4e9a-a8e6-be1fdd35a0cc"><br>
 
 ### Docker service inspect
-
+`docker service inspect <service_name>` affiche sous forme d'objet JSON des informations détaillées à propos du service précisé. Le service API étant directement lié avec la cache Redis avec un network, les deux services seront ici inspectés pour voir si la connection concorde bien. 
+  
 * Redis
-<br><img width="497" alt="service-inspect-redis" src="https://github.com/Correba/T206/assets/132346999/87f39d7a-ecd7-4bd7-82c0-1bd699b5ab15"><br>
-* API (IP)
+  
+En analysant les clés "Networks" et "Endpoint/VirtualIPs" de l'inspection du service `stack_redis`, qui correspondent respecivement aux réseaux du service et aux IPs virtuels utilisés par ce même service au sein du réseau, on observe l'existence d'un réseau identifié "ik69pip48tds72ig74ok6vyve" pour lequel le service est identifié en tant que "redis" à l'adresse 10.0.180.2/24.  
+  
+<br><img width="497" alt="service-inspect-redis" src="https://github.com/Correba/T206/assets/132346999/87f39d7a-ecd7-4bd7-82c0-1bd699b5ab15"><br>  
+  
+* API
+  
+Au sein de l'inspection du service `stack-api`, il est bien confirmé la connexion avec le même réseau identifié "ik69pip48tds72ig74ok6vyve" mais cette fois-ci à l'adresse 10.0.180.5/24. Les deux adresses appartiennent bien au même réseau IPv4 (10.0.180.0/24). Le service est danc ce réseau nommé "api".  
+  
+Le problème ne vient pas ici de la connexion entre les services.  
+  
 <br><img width="453" alt="service-inspect-api-ip" src="https://github.com/Correba/T206/assets/132346999/05921794-f6aa-4f50-89f5-1fa13bca7e69"><br>
-* API (Networks)
 <br><img width="399" alt="service-inspect-api-networks" src="https://github.com/Correba/T206/assets/132346999/7f22b042-e228-47a6-9b19-28b9b34eff8d"><br>
 
 ### Initialisation de la connexion à la cache Redis 
