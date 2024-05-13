@@ -53,6 +53,15 @@ L'erreur provient d'une déconnexion du service d'API à la cache Redis.
 * API (Networks)
 <br><img width="399" alt="service-inspect-api-networks" src="https://github.com/Correba/T206/assets/132346999/7f22b042-e228-47a6-9b19-28b9b34eff8d"><br>
 
+### Initialisation de la connexion à la cache Redis 
+
+Ces deux lignes de code sont utilisées pour configurer et initialiser une connexion à la cache Redis.
+
+La première ligne récupère la valeur de la variable d’environnement REDIS_HOST. Cette variable contient le nom d’hôte du serveur Redis.
+
+La seconde ligne permet d’initialiser la connexion à la cache Redis via le nom d’hôte récupéré juste avant. La connexion est établie via le port par défaut de Redis (6379).
+La variable « cache » pourra ensuite être utilisé pour mettre ou récupérer des données en cache ou d’autre opérations.
+
 <br><img width="600" alt="python_main_redis" src="https://github.com/Correba/T206/assets/132346999/b94644e1-fa13-4d25-a839-91846b63ef47"><br>
 
 ## Correction du problème et validation de la solution
