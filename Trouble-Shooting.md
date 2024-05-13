@@ -41,9 +41,67 @@ Dans notre cas, aucun service n'a crashé. Le problème ne vient donc pas des se
 <br><img width="600" alt="python_main_redis" src="https://github.com/Correba/T206/assets/132346999/b94644e1-fa13-4d25-a839-91846b63ef47"><br>
 
 ## Correction du problème et validation de la solution
+
+Pour résoudre le problème de connexion entre notre service API et le service cache Redis, nous avons effectué quelques ajustements stratégiques dans notre processus d'initialisation de la connexion.
+
+Auparavant, l'API initialisait la connexion à Redis dès son démarrage. Cependant, cette approche présentait des inconvénients, notamment une utilisation de ressources potentiellement inutile lorsque la connexion n'était pas immédiatement requise. Pour remédier à cela, nous avons opté pour une initialisation différée de la connexion, en laissant la variable de connexion (appelée "cache") être initialement vide.
+
+Désormais, la connexion à Redis est établie uniquement lorsque nécessaire, ce qui optimise l'utilisation des ressources et améliore la réactivité globale du système.
+
+En plus de ce changement fondamental, nous avons introduit deux nouvelles fonctions pour gérer la connexion à la cache Redis :
+
+1. is_redis_available() : Cette fonction est chargée de vérifier la disponibilité et la connectivité de la cache. Elle effectue une vérification pour s'assurer que la connexion à Redis peut être établie avec succès.
+
+2. connect_to_redis() : Cette fonction tente de se connecter à la cache Redis et vérifie que l'opération se déroule sans problème. Si la connexion réussit, la fonction retourne True. Cependant, si la connexion échoue, elle réessaye jusqu'à trois fois avant de retourner False, garantissant ainsi une tentative de connexion robuste et résiliente.
+
 <br><img width="600" alt="python-main-redis-fixed-1" src="https://github.com/Correba/T206/assets/132346999/14874434-2284-4cad-bb1f-e96afe971777"><br>
+
+Afin d'optimiser les performances de notre API sur la route "/api/misc/heavy" qui utilise la fonction get_heavy, nous avons apporté des ajustements significatifs pour intégrer une gestion efficace de la connexion à la cache Redis.
+
+La fonction get_heavy est responsable de récupérer le paramètre "name" de la requête HTTP de l'API, puis effectue un calcul intensif avant de renvoyer un résultat composé de l'heure actuelle et d'une valeur retournée par une autre fonction, utilisant "name" comme paramètre.
+
+Pour garantir une connexion fiable à la cache Redis, nous avons modifié notre approche de la manière suivante :
+
+1. Tout d'abord, nous appelons la fonction redis_connect pour établir la connexion à Redis. Nous vérifions ensuite si la connexion a réussi.
+
+2. Si la connexion à la cache Redis réussit, nous recherchons la valeur calculée dans la cache. Si la cache renvoie une valeur, nous la récupérons et la retournons immédiatement comme réponse au client, évitant ainsi le calcul lent et réduisant la charge sur le système.
+
+3. Cependant, si la cache ne retourne rien ou si nous n'avons pas réussi à nous connecter à la cache, nous procédons au calcul lent comme avant. Après avoir obtenu le résultat du calcul, nous tentons d'écrire ce résultat dans la cache pour une utilisation ultérieure, puis renvoyons la réponse au client.
+
 <br><img width="600" alt="python-main-redis-fixed-2" src="https://github.com/Correba/T206/assets/132346999/1f0ac65f-2e97-45b5-857b-96c6604864f2"><br>
+
+Pour améliorer la gestion des produits dans notre API, nous avons effectué des ajustements significatifs dans la fonction add_product, qui est responsable de traiter les demandes sur la route "/api/products".
+
+Désormais, une fois que la fonction add_product récupère la valeur du produit à partir de la requête HTTP, elle entreprend une démarche proactive pour garantir la fraîcheur des données stockées dans la cache Redis.
+
+Voici comment cela fonctionne :
+
+1. Lorsque la fonction add_product récupère la valeur du produit à partir de la requête HTTP, elle tente immédiatement de se connecter à Redis en utilisant la fonction redis_connect.
+
+2. Si la connexion à Redis réussit, cela signifie que nous avons accès à la cache et nous pouvons donc procéder à la mise à jour des données.
+
+3. Dans ce cas, la fonction add_product efface toute référence préexistante à ce produit dans la cache. Cela garantit que seule la référence du produit le plus récent est stockée dans la cache.
+
+4. Une fois que la mise à jour de la cache est effectuée avec succès, la fonction add_product termine son exécution, assurant ainsi l'intégrité des données dans la cache Redis.
+
 <br><img width="600" alt="python-main-redis-fixed-3" src="https://github.com/Correba/T206/assets/132346999/6b38a678-dbc2-4f19-9ad3-545c91807374"><br>
+
+Pour optimiser la gestion des produits dans notre API, nous avons revu la fonction get_last_product, utilisée sur la route "/api/products/last", afin de garantir une connexion préalable à la cache Redis avant d'effectuer toute opération.
+
+Voici le processus que nous avons mis en place :
+
+1. Lorsque la fonction get_last_product est invoquée, elle tente d'abord de se connecter à la cache Redis.
+
+2. Si la connexion à la cache réussit, la fonction get_last_product recherche alors le dernier produit dans la cache. Si un produit est trouvé dans la cache, il est immédiatement retourné au client.
+
+3. Cependant, si la connexion à la cache échoue ou si aucun produit n'est trouvé dans la cache, la fonction get_last_product effectue une opération plus lente dans la base de données pour récupérer le dernier produit.
+
+4. Une fois que le dernier produit est récupéré avec succès dans la base de données, il est ajouté à la cache pour une utilisation future.
+
+5. Enfin, la fonction get_last_product retourne le dernier produit récupéré, que ce soit à partir de la cache ou de la base de données, au client.
+
+En adoptant cette approche cohérente à travers les multiples routes de notre API, nous nous assurons désormais que la connectivité à la cache Redis est établie avant toute tentative de requête, garantissant ainsi des performances optimales et une disponibilité constante des données pour nos utilisateurs.
+
 <br><img width="600" alt="python-main-redis-fixed-4" src="https://github.com/Correba/T206/assets/132346999/5eb8f186-b98f-4b56-ba74-e39017927d50"><br>
 
 ### Traces Wireshark
