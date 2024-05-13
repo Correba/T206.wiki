@@ -16,6 +16,18 @@ Dans notre cas, aucun service n'a crashé. Le problème ne vient donc pas des se
   
 <br><img width="894" alt="service-ls" src="https://github.com/Correba/T206/assets/132346999/e89a62d7-7309-4cb1-95b5-5287adaa7a7c"><br>
 
+### Traces Wireshark
+
+Dans cette trace Wireshark, on peut voir qu’au début, les requêtes effectuées (ici le "Heavy computation") aboutissent avec succès. Le code de réponse 200 (OK) nous indique que les données ont été récupérées dans la cache sans problème. 
+
+On peut également remarqué qu’au bout d’un certain temps, les réponses aux requêtes changent et contiennent le code 500 (INTERNAL SERVER ERROR) indiquant qu’il y a un problème avec le serveur cache Redis. Les requêtes ne sont donc plus une réussite. 
+
+![WIreshark_requests_fail](https://github.com/Correba/T206/assets/145661967/761be076-1538-4b17-b051-aa8864c5a6d7)
+
+Dans ce détail de l’un des paquets dont la requête n’a pas abouti, on peut clairement voir que le serveur renvoie un code de réponse 500 suite à la requête effectué sur l’URI "http://swarm.l1-1.ephec-ti.be/api/misc/heavy?name=".
+
+![Wireshark_fail](https://github.com/Correba/T206/assets/145661967/2cc17039-37db-4988-a528-405ab88d340d)
+
 ## Docker service logs
 `docker service logs <service_name>` affiche l'historique des logs d'un certain service. La commande permet ainsi de voir les potentielles erreurs afin de déterminer de quel service provient le problème.  
 
@@ -40,11 +52,6 @@ L'erreur provient donc certainement d'une déconnexion du service d'API à la ca
 <br><img width="453" alt="service-inspect-api-ip" src="https://github.com/Correba/T206/assets/132346999/05921794-f6aa-4f50-89f5-1fa13bca7e69"><br>
 * API (Networks)
 <br><img width="399" alt="service-inspect-api-networks" src="https://github.com/Correba/T206/assets/132346999/7f22b042-e228-47a6-9b19-28b9b34eff8d"><br>
-
-### Traces Wireshark
-
-![WIreshark_requests_fail](https://github.com/Correba/T206/assets/145661967/761be076-1538-4b17-b051-aa8864c5a6d7)
-![Wireshark_fail](https://github.com/Correba/T206/assets/145661967/2cc17039-37db-4988-a528-405ab88d340d)
 
 <br><img width="600" alt="python_main_redis" src="https://github.com/Correba/T206/assets/132346999/b94644e1-fa13-4d25-a839-91846b63ef47"><br>
 
