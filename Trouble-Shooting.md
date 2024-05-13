@@ -16,11 +16,19 @@ Dans notre cas, aucun service n'a crashé. Le problème ne vient donc pas des se
   
 <br><img width="894" alt="service-ls" src="https://github.com/Correba/T206/assets/132346999/e89a62d7-7309-4cb1-95b5-5287adaa7a7c"><br>
 
-### Docker service logs
+## Docker service logs
+`docker service logs <service_name>` affiche l'historique des logs d'un certain service. La commande permet ainsi de voir les potentielles erreurs afin de déterminer de quel service provient le problème.  
 
-* Redis
-<br><img width="1200" alt="service-logs-redis" src="https://github.com/Correba/T206/assets/132346999/10a7d79f-6dbb-4e80-b85c-a0819c6633e4"><br>
+* Redis  
+  
+En analysant le service `stack_redis`, aucune erreur n'est détectée. Le service de cache est d'ailleurs prête à accepter les connexions.   
+<br><img width="1200" alt="service-logs-redis" src="https://github.com/Correba/T206/assets/132346999/10a7d79f-6dbb-4e80-b85c-a0819c6633e4"><br>  
+
 * API
+  
+En analysant le service `stack_api`, un problème est détecté. L'API ping renvoit un code HTTP 200 avec en suivi un message d'erreur provenant du code build-in du package de cache redis de python. L'erreur est `TimeoutError: [Errno 110] Connection timed out`. Il en est suivi une réponse HTTP de code 500 de l'API misc.  
+  
+L'erreur provient donc certainement d'une déconnexion du service d'API à la cache Redis.  
 <br><img width="1200" alt="service-logs-api-1" src="https://github.com/Correba/T206/assets/132346999/3211a3eb-f1ad-4c93-a9a9-9f388a4fe8fb"><br>
 <br><img width="1200" alt="service-logs-api-2" src="https://github.com/Correba/T206/assets/132346999/88028aca-a4e5-4e9a-a8e6-be1fdd35a0cc"><br>
 
