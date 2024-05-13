@@ -100,9 +100,9 @@ Voici le processus que nous avons mis en place :
 
 5. Enfin, la fonction get_last_product retourne le dernier produit récupéré, que ce soit à partir de la cache ou de la base de données, au client.
 
-En adoptant cette approche cohérente à travers les multiples routes de notre API, nous nous assurons désormais que la connectivité à la cache Redis est établie avant toute tentative de requête, garantissant ainsi des performances optimales et une disponibilité constante des données pour nos utilisateurs.
-
 <br><img width="600" alt="python-main-redis-fixed-4" src="https://github.com/Correba/T206/assets/132346999/5eb8f186-b98f-4b56-ba74-e39017927d50"><br>
+
+En adoptant cette approche cohérente à travers les multiples routes de notre API, nous nous assurons désormais que la connectivité à la cache Redis est établie avant toute tentative de requête, garantissant ainsi des performances optimales et une disponibilité constante des données pour nos utilisateurs.
 
 ### Traces Wireshark
 
