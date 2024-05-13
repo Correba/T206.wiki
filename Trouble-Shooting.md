@@ -24,7 +24,7 @@ On peut également remarqué qu’au bout d’un certain temps, les réponses au
 
 ![WIreshark_requests_fail](https://github.com/Correba/T206/assets/145661967/761be076-1538-4b17-b051-aa8864c5a6d7)
 
-Dans ce détail de l’un des paquets dont la requête n’a pas abouti, on peut clairement voir que le serveur renvoie un code de réponse 500 suite à la requête effectué sur l’URI "http://swarm.l1-1.ephec-ti.be/api/misc/heavy?name=".
+Dans ce détail de l’un des paquets dont la requête n’a pas aboutie, on peut clairement voir que le serveur renvoie un code de réponse 500 suite à la requête effectuée sur l’URI "http://swarm.l1-1.ephec-ti.be/api/misc/heavy?name=".
 
 ![Wireshark_fail](https://github.com/Correba/T206/assets/145661967/2cc17039-37db-4988-a528-405ab88d340d)
 
@@ -130,5 +130,14 @@ En adoptant cette approche cohérente à travers les multiples routes de notre A
 
 ### Traces Wireshark
 
+Pour vérifier que les changement sont correctement implémentés, on effectue de nouvelles traces Wireshark afin de vérifier si la connexion avec le serveur de cache Redis reste stable. 
+
+Nous avons ici réalisé plusieurs requêtes à des intervalles différents pour vérifier que la connexion avec le serveur de cache Redis ne se coupe plus au bout d’un certain temps. Toutes les requêtes sont une réussite. Le code de réponse 200 (OK) nous indique que les données ont été récupérées dans la cache sans problème. 
+
 ![Wireshark_requests_success](https://github.com/Correba/T206/assets/145661967/4ad52822-2af7-4c1a-999b-dc2da0451cf0)
+
+Dans le détail de ce paquet, on peut clairement voir que le serveur renvoie un code de réponse 200 suite à la requête effectuée sur l’URI "http://swarm.l1-1.ephec-ti.be/api/misc/heavy?name=".
+
+Ces résultats montrent que les changements qui ont été apportés ont permis de résoudre le problème de déconnexion qui était rencontré auparavant. La connexion avec le serveur de cache Redis reste stable.
+
 ![Wireshark_success](https://github.com/Correba/T206/assets/145661967/d55f6048-3971-428d-8e90-a10b0fe57c50)
