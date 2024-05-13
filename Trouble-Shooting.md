@@ -7,6 +7,10 @@ Au bout d'un certain temps d'utilisation de la page "Woody Stuff", quand un calc
 Cette partie présente comment le problème a été identifié. Pour chaque outil / commande utilisée, un sous-chapitre présentera cette outil et ce qu'il nous a permit d'analyser.
 
 ### Docker service ls
+`docker service ls` permet d'afficher des informations concernant l'ensemble des services du Docker swarm actuel. Les informations affichés pour chaque service sont leur identifiant, leur nom, leur mode actuel, le nombre de replicas total du service comparé au nombre de replicas en ligne, le nom de l'image utilisée et les ports ouverts.  
+  
+Dans notre cas, aucun service n'a crashé. Le problème ne vient donc pas des services ou des conteneurs Docker.  
+  
 <br><img width="894" alt="service-ls" src="https://github.com/Correba/T206/assets/132346999/e89a62d7-7309-4cb1-95b5-5287adaa7a7c"><br>
 
 ### Docker service logs
