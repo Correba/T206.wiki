@@ -1,5 +1,11 @@
-# Redis
-## Identification des outils
+# Déconnexion de la base de données Redis
+## Observation du problème
+Au bout d'un certain temps d'utilisation de la page "Woody Stuff", quand un calcul lourd est demandé, celui-ci ne se produit pas. Il en est de même pour toutes les requêtes liées à la cache (demande d'un calcul léger, ajout d'un produit, demande du dernier produit, commande d'un produit et vérification de l'identifiant de la commande).
+
+
+## Identification du problème
+Cette partie présente comment le problème a été identifié. Pour chaque outil / commande utilisée, un sous-chapitre présentera cette outil et ce qu'il nous a permit d'analyser.
+
 ### Docker service ls
 <br><img width="894" alt="service-ls" src="https://github.com/Correba/T206/assets/132346999/e89a62d7-7309-4cb1-95b5-5287adaa7a7c"><br>
 
