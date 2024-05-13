@@ -38,9 +38,9 @@ En analysant le service `stack_redis`, aucune erreur n'est détectée. Le servic
 
 * API
   
-En analysant le service `stack_api`, un problème est détecté. L'API ping renvoit un code HTTP 200 avec en suivi un message d'erreur provenant du code build-in du package de cache redis de python. L'erreur est `TimeoutError: [Errno 110] Connection timed out`. Il en est suivi une réponse HTTP de code 500 de l'API misc.  
+En analysant le service `stack_api`, un problème est détecté. L'API ping renvoit un code HTTP 200 avec en suivi un message d'erreur provenant du code build-in du package de cache redis de python. L'erreur est `TimeoutError: [Errno 110] Connection timed out`. Il en est suivi une réponse HTTP de code 500 de l'API misc. Une erreur serveur a donc bien lieu.  
   
-L'erreur provient donc certainement d'une déconnexion du service d'API à la cache Redis.  
+L'erreur provient d'une déconnexion du service d'API à la cache Redis.  
 <br><img width="1200" alt="service-logs-api-1" src="https://github.com/Correba/T206/assets/132346999/3211a3eb-f1ad-4c93-a9a9-9f388a4fe8fb"><br>
 <br><img width="1200" alt="service-logs-api-2" src="https://github.com/Correba/T206/assets/132346999/88028aca-a4e5-4e9a-a8e6-be1fdd35a0cc"><br>
 
@@ -52,16 +52,6 @@ L'erreur provient donc certainement d'une déconnexion du service d'API à la ca
 <br><img width="453" alt="service-inspect-api-ip" src="https://github.com/Correba/T206/assets/132346999/05921794-f6aa-4f50-89f5-1fa13bca7e69"><br>
 * API (Networks)
 <br><img width="399" alt="service-inspect-api-networks" src="https://github.com/Correba/T206/assets/132346999/7f22b042-e228-47a6-9b19-28b9b34eff8d"><br>
-
-
-### Initialisation de la connexion à la cache Redis 
-
-Ces deux lignes de code sont utilisées pour configurer et initialiser une connexion à la cache Redis.
-
-La première ligne récupère la valeur de la variable d’environnement REDIS_HOST. Cette variable contient le nom d’hôte du serveur Redis.
-
-La seconde ligne permet d’initialiser la connexion à la cache Redis via le nom d’hôte récupéré juste avant. La connexion est établie via le port par défaut de Redis (6379).
-La variable « cache » pourra ensuite être utilisé pour mettre ou récupérer des données en cache ou d’autre opérations.
 
 <br><img width="600" alt="python_main_redis" src="https://github.com/Correba/T206/assets/132346999/b94644e1-fa13-4d25-a839-91846b63ef47"><br>
 
